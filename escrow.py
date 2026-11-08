@@ -150,6 +150,16 @@ def mark_escrow_held(supabase: Client, draw_id):
 
 
 def release_escrow(supabase: Client, draw_id):
+    # RC6.3: the legacy release path has no immutable release intent, Shield
+    # eligibility authorization, durable provider-operation ledger, or
+    # unknown-outcome reconciliation. Block it before any Stripe call.
+    # This guard is intentionally unconditional until a separately reviewed
+    # executor replaces the legacy payment-moving implementation.
+    raise EscrowError(
+        "Payment release unavailable: RC6.3 authorization and reconciliation required",
+        status_code=503,
+    )
+
     escrow = get_escrow_for_draw(supabase, draw_id)
     if not escrow:
         raise EscrowError("No escrow record found", status_code=404)
