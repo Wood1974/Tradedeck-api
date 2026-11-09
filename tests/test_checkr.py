@@ -8,7 +8,7 @@ import pytest
 from flask import Flask, g
 
 import checkr_api
-from tests.test_identity import FakeDb
+from tests.fake_db import FakeDb
 
 AUTH = {"Authorization": "Bearer t"}
 KEY = "checkr_test_key"
