@@ -46,7 +46,7 @@ closer to what actually runs. So: derive from the code, read it on
 Infrastructure findings that did hold up: no `disk:` block and no `DB_PATH` in
 `render.yaml`, so the SQLite file is on ephemeral disk; the standalone Shield
 server is deployed **three times over**, twice with its own 10 GB photo disk;
-and a full vendored copy of that server's source also lives in `shield/`.
+and a full vendored copy of that server's source used to live in `shield/` (removed Nov 2026, see **Shield was removed from this repo**).
 
 **The lesson, which is the actual root cause of the rework:** this file was
 rewritten from the previous version of itself, repeatedly, and so were the
@@ -73,7 +73,7 @@ job payment workflows.
   token. There are **no** `/api/auth/*` routes, **no password handling
   anywhere** in this codebase (no bcrypt/scrypt/argon2 — and no
   `sha256(password + …)` either), and **`SECRET_KEY` is referenced by no live
-  code**: its only occurrence is a past-tense comment in `shield/tenancy.py`
+  code**: its only occurrence was a past-tense comment in `shield/tenancy.py` (removed)
   describing how the *old* app used to hash passwords. The "two disconnected
   user databases" problem this file used to describe **is resolved** — the
   frontend CLAUDE.md has said so for a while and was correct.
@@ -85,24 +85,18 @@ job payment workflows.
 - **Jobs**: `GET/POST /api/jobs` — **backed by Supabase, not SQLite.** There is
   no `/api/jobs/<id>/apply` route; applications are handled frontend-side
   against Supabase.
-- **Shield capture v1** — the bulk of `app.py`: `/api/packs`,
-  `/api/packs/custom`, `/api/challenges/issue`, `/api/captures/<pack_id>/seal`,
-  `/api/captures/<pack_id>/verify`, `/api/manifests/<pack_id>/submit`,
-  `/api/manifests/<id>`, `/api/manifests/<id>/pdf`,
-  `/api/manifests/<id>/verify-offline`, plus `/api/admin/manifests`,
-  `/api/admin/challenges`, `/api/admin/verify/<id>`. **This is the only thing
-  that uses the SQLite file** (see **Data layer**).
-- **Blueprints** (`app.py:47-49`): `shield_bp` at `/shield` (serves the old
-  **web** Shield only — see **Architecture**), `identity_bp` (legacy ID check),
-  `checkr_bp` at `/checkr` with `/start` and `/webhook` — the frontend's
-  `CHECKR_API` in `assets/app.js` points here. `render.yaml` notes Checkr is
-  ON HOLD behind `CHECKR_ENABLED`.
+- **Shield is not in this service any more.** The capture v1 routes
+  (`/api/packs`, `/api/captures/*`, `/api/manifests/*`, `/api/admin/*`), the
+  `/shield` blueprint, the legacy ID check (`identity_api.py`) and the vendored
+  `shield/` copy were removed Nov 2026. See **Shield was removed from this repo**.
+- **Blueprints**: `checkr_bp` at `/checkr` with `/start` and `/webhook` — the
+  frontend's `CHECKR_API` in `assets/app.js` points here. `render.yaml` notes
+  Checkr is ON HOLD behind `CHECKR_ENABLED`.
 - **Stripe and escrow** — see **Milestone escrow** below. `escrow.py` exists
   and all seven escrow/draw routes are present; the earlier claim here that
   they were deleted was read off a stale branch. `/stripe/webhook` is
   ungated; every other Stripe, escrow and draw route is gated.
-- **Config/health**: `/`, `/health`, `/api/health`, `/api/config/shields`,
-  `/api/config/location`.
+- **Config/health**: `/`, `/health`, `/api/health`.
 - **Gone, despite prior notes**: `/api/auth/register|login|me`,
   `/api/live-leads`, `/api/live-leads/refresh`, `/api/gc-leads`,
   `/api/gc-leads/refresh`, `/api/chat`. The `TRADE_KEYWORDS` / `UTAH_CITIES`
@@ -110,51 +104,28 @@ job payment workflows.
   still imported at `app.py:11` and `ANTHROPIC_API_KEY` is still provisioned —
   check whether either is still reachable before assuming the key is needed.
 
-### A second, vendored copy of the standalone Shield server lives in `shield/`
+### Shield was removed from this repo (Nov 2026)
 
-`shield/` is a full application in its own right — its own `app.py`,
-`Procfile`, `auth.py`, `config.py`, `console/`, Android/App attestation
-modules, and its own `SPEC.md` / `SECURITY.md` / `INDEPENDENCE.md` /
-`PRICING.md`. The three `tradedeck-shield` Render services deploy
-`Wood1974/tradedeck-shield`, so **this source exists in two repositories.**
-Which one is authoritative is unresolved and matters: divergence between them
-is a silent correctness risk for an evidence product. Do not edit `shield/`
-here assuming it is what runs at `tradedeck-shield.onrender.com`.
+Removed in one PR: the vendored copy of the standalone Shield server (`shield/`),
+`shield_api.py`, `shield_merged.js`, the capture v1 modules (`capture.py`,
+`packs.py`, `location.py`, `offline_verify.py`, `pdf_export.py`, `audit/`), the
+legacy ID check (`identity_api.py`, `identity_core.py`), their tests, the
+`shield-*` CI workflows and `admin/create_account.py`. The standalone Shield
+server lives in `Wood1974/tradedeck-shield`; that repo is the only source.
+To undo, revert the PR; nothing was deleted from history. Kept on purpose:
+`supabase/migrations` and `.github/workflows/apply-shield-migrations.yml`
+(the `shield_*` tables in the marketplace Supabase are handled in a separate step).
+
 ## Data layer
 
-> **This section was wrong until Nov 2026 and the error was load-bearing.** It
-> claimed the SQLite file sat on a Render persistent disk at
-> `/var/data/tradedeck.db` "per `render.yaml`". None of that was true, and at
-> least one planning session was built on top of it. Verified below against the
-> live Render service and `render.yaml` itself.
-
-- **Most data is in Supabase, not here.** Jobs, profiles, applications and
+- **All data is in Supabase**, not here. Jobs, profiles, applications and
   everything the frontend reads live in Supabase Postgres under RLS. This
   service talks to it directly (see **What this service actually does**).
-- **SQLite holds exactly two tables, and it is on ephemeral disk.**
-  `init_db()` creates `custom_packs` and `manifests` — **Shield capture v1
-  data, and nothing else.** No auth accounts, no jobs, no applications, no
-  leads; earlier versions of this file claimed all four and were wrong.
-  `app.py:63` is `DB_PATH = get_env("DB_PATH", "/tmp/tradedeckapp_shield.db")`,
-  `render.yaml` declares **no `DB_PATH`** and **no `disk:` block**, and the live
-  service (`srv-d9hurcr7uimc73aovmu0`) has no disk attached — so the file is
-  lost on **every deploy and every restart**, and `autoDeploy` fires on each
-  commit to `main`.
-- **How much that matters depends on one question nobody has answered:** is
-  Shield capture v1 still in use, or has `tradedeck-shield.onrender.com`
-  superseded it? If superseded, `custom_packs`/`manifests` are dead data and
-  the right fix is to **retire the SQLite store and the capture v1 routes
-  entirely**, not to attach a disk. If still in use, sealed manifests are being
-  destroyed on every deploy, which for an evidence product is severe.
-  **Settle this before doing either.** Attaching a disk to keep dead data alive
-  would be a patch on a vestigial subsystem.
-  (Unverified: whether `DB_PATH` is set in the Render dashboard. It would not
-  help on its own — there is no disk for it to point at.)
-- `tradedeck_schema.sql` (Supabase: profiles, jobs, applications, draws) was
-  reconstructed fresh this session and verified against a local Postgres
-  instance — it targets Supabase, and has **no relationship to this
-  service's SQLite schema** (defined inline in `app.py`'s `init_db()`).
-  Reconciling the two schemas is unresolved.
+- **This service no longer has a SQLite file.** It held only Shield capture v1
+  tables (`custom_packs`, `manifests`) on ephemeral disk, lost on every deploy;
+  both the file and the routes that used it are gone. `DB_PATH` is no longer read.
+- `tradedeck_schema.sql` (Supabase: profiles, jobs, applications, draws) targets
+  Supabase and has no relationship to any local store.
 
 ## Milestone escrow (built, switched off)
 
@@ -206,21 +177,14 @@ quotes it from this file, so it needs to exist here.
   (built, switched off — see above), not of Shield. No Shield code depends on
   escrow and none should.
 
-**"Standalone" also means nothing of Shield belongs in a web browser.** The
-Shield phone app (`shield-app/` in the frontend repo) talks only to
-`tradedeck-shield.onrender.com` — never to this service. But `shield_api.py`
-here (**60.8 KB**, blueprint mounted at `/shield`, `app.py:30–47`) plus the
-inline "SHIELD CAPTURE v1" routes (~line 305) and `/api/config/shields` (~824)
-exist solely to serve the **older web Shield** (`shield.js`, 95.8 KB, in the
-frontend). That web surface is slated for removal, after which nothing calls
-any of this. Retiring it is its own decision and its own PR — same treatment as
-the legacy `identity_api.py` note below.
+**"Standalone" also means nothing of Shield belongs in a web browser or in
+this service.** The Shield phone app talks only to
+`tradedeck-shield.onrender.com` — never to this service. The older web Shield
+(`shield.js` in the frontend, and `shield_api.py`, the capture v1 routes and
+`/api/config/shields` here) has been removed from both repos.
 
 ## Environment variables (see `render.yaml` / set in Render dashboard — never commit real values)
 
-- `DB_PATH` — SQLite file path. **Not disk-backed.** Not declared in
-  `render.yaml`; the in-code default is `/tmp/tradedeckapp_shield.db` and no
-  disk is mounted on the service. See **Data layer** above.
 - `PERMITSTACK_KEY`, `SAM_API_KEY`, `ZIPRECRUITER_KEY` — lead source APIs.
 - `ANTHROPIC_API_KEY` — **required for the service to boot at all.** `app.py:63`
   is `anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])` at module
@@ -230,19 +194,14 @@ the legacy `identity_api.py` note below.
   escrow-gated, so **the key is needed to boot even though the only caller is
   switched off**. There is no `/api/chat` route, despite older notes.
 - `ESCROW_ENABLED` — not set (off). See "Milestone escrow". Owner-only to set.
-- `IDENTITY_RECEIPT_KEY`, `STRIPE_TEST_SECRET_KEY`, `IDENTITY_TEST_MODE_USER_IDS` — **legacy.** They configure the older ID-check
-  code in `identity_api.py` / `identity_core.py` here. The Shield phone app no longer calls this service: it signs on with the standalone
-  Shield server (`Wood1974/tradedeck-shield`, which uses `IDENTITY_TEST_MODE_EMAILS`), and the receipt key the app pins is that server's.
-  The old key id stays pinned in the app so records signed by it still verify. Nothing is removed here; whether to retire this copy is a
-  separate decision.
+- `IDENTITY_RECEIPT_KEY`, `STRIPE_TEST_SECRET_KEY`, `IDENTITY_TEST_MODE_USER_IDS` — **no longer read by anything here.** They configured the legacy ID check, now removed. If they are still set in the Render dashboard they can be removed there (owner-only).
 - `SECRET_KEY` — **not used by any live code in this repo, and not needed.**
   Earlier versions of this file said it signed auth tokens and salted password
   hashes. It does not: auth is Supabase JWT (`auth.py`), there is no password
   handling here, and `SECRET_KEY`'s only occurrence is a past-tense comment in
-  `shield/tenancy.py` about how the old app worked. There is nothing to confirm
-  and nothing to rotate on this service's behalf. If it is still set in the
-  Render dashboard it can be removed — but check `shield/` first, which is a
-  separate vendored application and may use its own.
+  the removed `shield/tenancy.py` about how the old app worked. There is nothing
+  to confirm and nothing to rotate on this service's behalf. If it is still set
+  in the Render dashboard it can be removed.
 - `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` — **required, not stray.** Used by
   `app.py` and `auth.py`. The service role key bypasses every RLS policy in
   the project, so it belongs only in Render's env and GitHub's secrets, never
