@@ -160,6 +160,24 @@ To undo, revert the PR; nothing was deleted from history. Kept on purpose:
   Wrong about this repo. Kept here as the worked example of why the conventions
   below say to read `origin/main`.
 
+## Bid contracts (n-party e-signature)
+
+- Tables `bid_contracts`, `bid_contract_signers` and the private bucket
+  `bid-contracts`, all from migration `20261113120000_bid_contracts.sql`.
+  **Only a contract's signers can read it** (row, co-signers, document,
+  signatures). Every write goes through its functions (`create_bid_contract`,
+  `set_bid_contract_document`, `add_bid_contract_signer`,
+  `open_bid_contract_for_signing`, `sign_bid_contract`, `void_bid_contract`);
+  files are write-once. Signers must be TradeDeck accounts, added by email.
+- When the last signer signs, the contract is `executed` and its price sets
+  `draw_schedules.contract_value` and pending `draws.amount_cents`.
+- `escrow.py` refuses to fund a draw unless the job has an executed contract
+  that the payee signed, and computes the amount from the signed price times
+  the draw's percentage, not from `draws.amount_cents`.
+- The document fingerprint is computed in the signer's browser and must equal
+  the one recorded at attach time; the database cannot hash the file itself.
+- Test: `supabase/tests/bid_contracts/run.sh` (throwaway Postgres).
+
 ## Architecture — Shield and TradeDeck are standalone (owner's decision)
 
 This section was lost in the Nov 2026 merge of PR #35, because the version of

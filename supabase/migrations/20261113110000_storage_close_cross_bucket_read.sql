@@ -1,0 +1,14 @@
+-- Close a storage read that let any signed-in user read every bucket but one.
+--
+-- storage.objects had a PERMISSIVE select policy "shield_photos_no_client_read"
+-- for authenticated with USING (bucket_id <> 'shield-photos'). Permissive
+-- policies are OR'd, so it granted read on every object in every other bucket
+-- to every signed-in user: draw-photos, verifications, verification-docs, and
+-- any bucket added later. Its name says it meant to deny; the deny it wanted
+-- already exists as the RESTRICTIVE policy "shield_evidence_bucket_denied".
+--
+-- Checked live 2026-11-13: draw-photos held 2 objects, verifications and
+-- verification-docs held none. Each bucket keeps its own narrower policies
+-- (draw owner, own verification docs, admins), so dropping this removes no
+-- access anyone was meant to have.
+drop policy if exists shield_photos_no_client_read on storage.objects;

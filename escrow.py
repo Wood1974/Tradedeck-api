@@ -58,6 +58,28 @@ def get_profile_stripe_account(supabase: Client, user_id):
     return result.data[0].get("stripe_account_id")
 
 
+def get_executed_bid_contract(supabase: Client, job_id):
+    result = (
+        supabase.table("bid_contracts")
+        .select("id,price_cents")
+        .eq("job_id", job_id)
+        .eq("status", "executed")
+        .limit(1)
+        .execute()
+    )
+    if not result.data:
+        return None
+    contract = result.data[0]
+    signers = (
+        supabase.table("bid_contract_signers")
+        .select("user_id")
+        .eq("contract_id", contract["id"])
+        .execute()
+    )
+    contract["signer_ids"] = {row["user_id"] for row in (signers.data or [])}
+    return contract
+
+
 def ensure_escrow_create_allowed(supabase: Client, data, payer_id):
     draw_id = data.get("draw_id")
     if not draw_id:
@@ -90,7 +112,16 @@ def ensure_escrow_create_allowed(supabase: Client, data, payer_id):
     if existing and existing.get("status") not in (ESCROW_REFUNDED, ESCROW_FAILED):
         raise EscrowError("Escrow already exists for this draw", status_code=409)
 
-    amount_cents = int(draw.get("amount_cents") or 0)
+    # The signed bid sets the amount. Funding needs a fully signed (executed)
+    # bid contract for this job that the payee signed, and the amount is the
+    # signed price times this milestone's percentage -- not draws.amount_cents,
+    # which the job owner can edit directly.
+    contract = get_executed_bid_contract(supabase, job["id"])
+    if not contract:
+        raise EscrowError("Sign the job's bid contract before funding escrow", status_code=409)
+    if payee_id not in contract["signer_ids"]:
+        raise EscrowError("The payee has not signed this job's bid contract", status_code=409)
+    amount_cents = (int(contract["price_cents"]) * int(draw.get("percentage") or 0) + 50) // 100
     if amount_cents <= 0:
         raise EscrowError("amount_cents must be positive", status_code=400)
 
