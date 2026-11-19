@@ -405,8 +405,8 @@ def approve_draw(draw_id):
     if not escrow: return _error("No escrow record for this draw", 404)
     if escrow.get("status") != "held": return _error("Escrow must be funded and held", 409)
     try:
-        supabase_admin.table("draws").update({"status":"approved","approved_at":utc_now_iso()}).eq("id",draw_id).execute()
-        transfer_id = release_escrow(supabase_admin, draw_id)
+        # RC6.3: do not mutate approval state while the replacement executor is absent.
+        raise EscrowError("Payment approval unavailable: RC6.3 authorization required", status_code=503)
         return jsonify({"success":True,"transfer_id":transfer_id})
     except EscrowError as exc: return _escrow_error_response(exc)
     except Exception:
