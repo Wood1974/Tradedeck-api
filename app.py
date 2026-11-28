@@ -20,6 +20,7 @@ from auth import (
     require_draw_access, require_draw_owner, require_draw_payee, utc_now_iso,
 )
 from config import escrow_enabled, get_env, jobs_page_size, max_image_bytes
+import draw_export_verify
 from checkr_api import checkr_bp
 from escrow import EscrowError, create_escrow_payment, mark_escrow_held, refund_escrow, release_escrow
 
@@ -346,23 +347,33 @@ def approve_draw(draw_id):
 @require_auth
 @require_draw_payee()
 def upload_photo(draw_id):
+    """A milestone photo is accepted only as a Shield phone EXPORT that passes Shield's own checker.
+
+    The old body ({image_base64, storage_path}: any gallery picture) is refused. The browser checks the same file first,
+    but this is the check that counts. Nothing here calls an AI model: a signature check is not a guess."""
     data = request.get_json(silent=True) or {}
-    image_b64 = data.get("image_base64")
-    if not image_b64: return _error("image_base64 required")
     if g.draw.get("status") in ("approved","released"): return _error("Cannot upload photos for a closed draw", 409)
+    pkg = data.get("export_package")
+    if not isinstance(pkg, dict):
+        return _error("A Shield export is required. Export the photo from the Shield phone app and attach that file.", 400)
     try:
-        storage_path = _safe_storage_path(draw_id, data.get("storage_path"))
-        image_bytes = _decode_image(image_b64)
-        media_type = _media_type_for_path(storage_path)
-        supabase_admin.storage.from_(DRAW_PHOTOS_BUCKET).upload(storage_path, image_bytes, {"content-type":media_type,"upsert":"false"})
-        ai = _analyze_photo(image_bytes, media_type)
-        score = int(ai.get("score",0)); passed = bool(ai.get("passed",False)); flags = ai.get("flags",[])
-        photo_result = supabase_admin.table("draw_photos").insert({"draw_id":draw_id,"uploaded_by":g.user_id,"storage_path":storage_path,"ai_analysis":ai,"ai_passed":passed,"ai_score":score,"ai_summary":ai.get("summary",""),"ai_flags":flags}).execute()
+        accepted = draw_export_verify.accept(pkg)
+        existing = supabase_admin.table("draw_photos").select("id,draw_id").eq("shield_record_hash", accepted.record_hash).limit(1).execute()
+        if existing.data:
+            return _error("This Shield photo was already submitted" + (" for this draw." if existing.data[0].get("draw_id") == draw_id else " for another draw."), 409)
+        stem = f"draws/{draw_id}/shield-{accepted.record_hash[:16]}"
+        photo_path, export_path = f"{stem}.jpg", f"{stem}.shield.json"
+        bucket = supabase_admin.storage.from_(DRAW_PHOTOS_BUCKET)
+        bucket.upload(export_path, draw_export_verify.dumps(pkg), {"content-type":"application/json","upsert":"false"})
+        bucket.upload(photo_path, accepted.photo_bytes, {"content-type":"image/jpeg","upsert":"false"})
+        summary = draw_export_verify.summary(accepted)
+        photo_result = supabase_admin.table("draw_photos").insert({"draw_id":draw_id,"uploaded_by":g.user_id,"storage_path":photo_path,
+            "shield_export_path":export_path,"shield_record_hash":accepted.record_hash,"shield_photo_sha256":accepted.photo_sha256,
+            "shield_summary":summary}).execute()
         if g.draw.get("status") not in ("approved","released"):
             supabase_admin.table("draws").update({"status":"submitted","submitted_at":utc_now_iso()}).eq("id",draw_id).execute()
-        return jsonify({"success":True,"photo_id":photo_result.data[0]["id"],"storage_path":storage_path,"ai_score":score,"ai_passed":passed,"ai_summary":ai.get("summary",""),"ai_flags":flags,"ai_recommendations":ai.get("recommendations",[])})
-    except json.JSONDecodeError: return _error("AI returned invalid JSON", 500)
-    except ValueError as exc: return _error(str(exc), 400)
+        return jsonify({"success":True,"photo_id":photo_result.data[0]["id"],"storage_path":photo_path,"shield":summary})
+    except draw_export_verify.ExportRejected as exc: return _error(str(exc), 400)
     except Exception:
         log.exception("Photo upload failed for draw %s", draw_id)
         return _error("Could not upload photo", 500)
@@ -372,9 +383,18 @@ def upload_photo(draw_id):
 @require_auth
 @require_draw_access()
 def get_photos(draw_id):
+    """Rows for the draw, each with its Shield export so the owner's browser can check it again itself."""
     try:
         photos = supabase_admin.table("draw_photos").select("*").eq("draw_id",draw_id).execute()
-        return jsonify({"photos":photos.data})
+        rows = photos.data or []
+        bucket = supabase_admin.storage.from_(DRAW_PHOTOS_BUCKET)
+        for row in rows:
+            if row.get("shield_export_path"):
+                try: row["export_package"] = json.loads(bucket.download(row["shield_export_path"]))
+                except Exception:
+                    log.exception("Could not read the Shield export for photo %s", row.get("id"))
+                    row["export_package"] = None
+        return jsonify({"photos":rows})
     except Exception:
         log.exception("Failed to fetch photos for draw %s", draw_id)
         return _error("Could not fetch photos", 500)
