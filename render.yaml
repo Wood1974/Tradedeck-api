@@ -13,9 +13,18 @@ services:
         sync: false
       - key: STRIPE_WEBHOOK_SECRET
         sync: false
+      # Checkr background checks (checkr_api.py). Unset = /checkr/start answers 503 not_configured.
+      # ON HOLD: set CHECKR_ENABLED=1 only when ready to run (and pay for) real checks.
+      - key: CHECKR_ENABLED
+        sync: false
+      - key: CHECKR_API_KEY
+        sync: false
+      - key: CHECKR_PACKAGE
+        sync: false
       - key: ANTHROPIC_API_KEY
         sync: false
       - key: APP_URL
         value: https://tradedeckapp.com
+      # Includes the Shield phone app's own origins (iOS capacitor://localhost, Android https://localhost).
       - key: ALLOWED_ORIGINS
-        value: https://tradedeckapp.com
+        value: https://tradedeckapp.com,capacitor://localhost,https://localhost

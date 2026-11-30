@@ -1,0 +1,108 @@
+"""Accept a milestone photo only as a Shield phone EXPORT (tradedeck.shield.capture-export.v1) that checks out.
+
+This file is marketplace-owned. The checking itself is Shield's own independent checker, copied verbatim into
+vendor/shield-verify/python/shield_verify.py (see SHIELD_COPY.md there). Nothing here changes Shield.
+
+What a pass shows (same words as Shield's docs): no signed field changed since the phone signed it, the records link to each
+other, each hardware signature verifies with the key in the file, and the included photo is the one that was signed.
+It does NOT show the scene is true, who holds the signing key, Apple's device check, or the time beyond the phone's clock.
+"""
+from __future__ import annotations
+
+import base64
+import binascii
+import importlib.util
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+
+SCHEMA = "tradedeck.shield.capture-export.v1"
+MAX_RECORDS = 200
+JPEG_MAGIC = b"\xff\xd8\xff"
+FLAG_NAMES = ((1, "screen_captured"), (2, "debugger"), (4, "mock_location"), (8, "root_traces"))
+
+_spec = importlib.util.spec_from_file_location(
+    "shield_verify_vendored", Path(__file__).parent / "vendor" / "shield-verify" / "python" / "shield_verify.py")
+shield_verify = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(shield_verify)
+
+
+class ExportRejected(ValueError):
+    """The package is not acceptable. The message is safe to show to the person who submitted it."""
+
+
+@dataclass
+class Accepted:
+    record_hash: str
+    photo_sha256: str
+    photo_bytes: bytes
+    ticket_id: str
+    wall_time_ms: int
+    flags: list = field(default_factory=list)
+    key_id: str = ""
+    records_checked: int = 0
+    photos_checked: int = 0
+    checks: list = field(default_factory=list)
+
+
+def _flag_names(flags: int) -> list:
+    return [name for bit, name in FLAG_NAMES if flags & bit]
+
+
+def accept(pkg) -> Accepted:
+    if not isinstance(pkg, dict) or pkg.get("schema") != SCHEMA:
+        raise ExportRejected("This is not a Shield export from the phone app (EXPORT). Vault and close-out files are not accepted.")
+    records = pkg.get("records")
+    if not isinstance(records, list) or not records:
+        raise ExportRejected("The Shield export has no records.")
+    if len(records) > MAX_RECORDS:
+        raise ExportRejected("The Shield export has too many records.")
+
+    previous = None
+    chosen = None
+    checks = []
+    photos_checked = 0
+    for n, item in enumerate(records, 1):
+        rows = shield_verify.check_item(item if isinstance(item, dict) else {}, None)
+        for name, state, detail in rows:
+            checks.append({"record": n, "check": name, "state": state})
+            if state == "FAIL":
+                raise ExportRejected(f"Record {n} failed a Shield check: {name}" + (f" ({detail})" if detail else "") + ".")
+            # A signature the checker could not run is never a pass.
+            if name == "device signature" and state != "pass":
+                raise ExportRejected(f"Record {n}: the device signature could not be checked.")
+            if name == "photo is the one that was signed" and state == "pass":
+                photos_checked += 1
+        record = item["record"]
+        if previous is not None and record.get("prev_hash") != previous:
+            raise ExportRejected(f"Record {n} does not link to the record before it.")
+        previous = record.get("record_hash")
+        if chosen is None and isinstance(item.get("photo_b64"), str):
+            chosen = item
+
+    if chosen is None or photos_checked == 0:
+        raise ExportRejected("The Shield export carries no photo to check. Export the photo again from the Shield app.")
+    try:
+        photo = base64.b64decode(chosen["photo_b64"], validate=True)
+    except (binascii.Error, ValueError):
+        raise ExportRejected("The photo in the Shield export is not valid base64.")
+    if not photo.startswith(JPEG_MAGIC):
+        raise ExportRejected("The photo in the Shield export is not a JPEG.")
+    rec = chosen["record"]
+    return Accepted(
+        record_hash=rec["record_hash"], photo_sha256=rec["photo_sha256"], photo_bytes=photo, ticket_id=str(rec.get("ticket_id", "")),
+        wall_time_ms=int(rec.get("wall_time_ms", 0)), flags=_flag_names(int(rec.get("flags", 0))),
+        key_id=str(chosen.get("key_id_sha256", "")), records_checked=len(records), photos_checked=photos_checked, checks=checks)
+
+
+def summary(a: Accepted) -> dict:
+    """What is stored beside the package. Facts the check produced, nothing the submitter claims."""
+    return {
+        "schema": SCHEMA, "result": "INTACT", "records_checked": a.records_checked, "photos_checked": a.photos_checked,
+        "ticket_id": a.ticket_id, "wall_time_ms": a.wall_time_ms, "flags": a.flags, "key_id_sha256": a.key_id,
+        "not_checked": ["apple_device_check", "scene_is_true", "who_holds_the_key"],
+    }
+
+
+def dumps(pkg) -> bytes:
+    return json.dumps(pkg, separators=(",", ":")).encode("utf-8")
