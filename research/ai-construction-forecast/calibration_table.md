@@ -2,7 +2,7 @@
 
 Generated 2026-12-02 by `score.py` from `predictions_ledger.csv`. Do not edit by hand.
 
-Open predictions: 29. Resolved: 0. Open past their resolution date (score these next): 0.
+Open predictions: 31. Resolved: 0. Open past their resolution date (score these next): 0.
 
 Mean Brier score: n/a — nothing has resolved yet.
 

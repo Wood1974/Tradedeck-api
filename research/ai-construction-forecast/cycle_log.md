@@ -22,3 +22,23 @@ Append-only. One entry per run.
 **Not done / limits:** no full papers or PDF reports were read except the FDIC QBP tables (by the sub-agent) and the BTOS file. The FDIC CFR monitoring paper (U-01) is the first thing to read in cycle 2. The MBA site returned 403.
 
 **Next cycle checks first:** P-001 against the BTOS release of 2026-12-03; the BLS November jobs report of 2026-12-04 (U-09); the FDIC CFR monitoring paper (U-01); the QBP unused-commitments line (U-03); fraud incidence sources (U-05).
+
+## Cycle 2 — 2026-12-02 (scheduled run, 21:23 UTC)
+
+**Scoring:** nothing due. P-001 resolves on the BTOS release of 2026-12-03, and the BLS November jobs report is 2026-12-04; both are carried to cycle 3. `score.py`: 31 open, 0 resolved.
+
+**Researched:** U-01, U-03 (with U-18), U-05, U-06, U-10. Three sub-agents ran in parallel; I read the Census paper and the QBP table directly.
+
+**Changed:**
+- U-01: the FDIC monitoring paper was read in full. Human inspection frequency reduces default (−3.64 pp per +1 pp inspection rate, ~5% base, IV, one bank). "72%" is not in the paper. Still no study of AI verification.
+- U-03: the bank C&D rise is new commitments plus drawdown, not drawdown alone; growth continued to Nov 18 on the H.8.
+- U-18: banks over the 100%-of-capital C&D threshold fell from 365 to 265 (2023 → 2026).
+- U-05, U-06: no independent counts exist; regulatory ceilings (203(k): 5 business days, $375) are the only independent anchors.
+- U-10: Census CES-WP-26-25 is correlational only. Employment-weighted AI use is ~1.8x the firm share, which partly confirms the cycle-1 critique that BTOS firm counts understate exposure.
+- Data note: the QBP's $461.8B (checked directly) vs the call-report sum of $467.7B is unexplained; the QBP stays the resolution series.
+
+**Predictions (append-only):** P-007 v2 0.55 → **0.75**; P-201 v2 0.50 → **0.55**. New: P-010 (H.8 C&D higher at end-December, 0.70) and P-305 (FDIC monitoring finding replicated by 2031, 0.30).
+
+**Process note:** PR #46 was merged by the owner, so the branch was restarted from `origin/main`. A force-push was blocked by the permission check and was not needed (the remote branch was already merged; a normal push worked).
+
+**Next cycle checks first:** P-001 (BTOS 2026-12-03); BLS jobs 2026-12-04 (U-09); U-02 base rates (QBP history 2015–19 NCO); U-07 (Zions disclosures); U-16 (site-photo computer-vision accuracy vs inspectors).
