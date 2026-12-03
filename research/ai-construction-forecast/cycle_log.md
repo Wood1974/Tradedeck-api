@@ -42,3 +42,21 @@ Append-only. One entry per run.
 **Process note:** PR #46 was merged by the owner, so the branch was restarted from `origin/main`. A force-push was blocked by the permission check and was not needed (the remote branch was already merged; a normal push worked).
 
 **Next cycle checks first:** P-001 (BTOS 2026-12-03); BLS jobs 2026-12-04 (U-09); U-02 base rates (QBP history 2015–19 NCO); U-07 (Zions disclosures); U-16 (site-photo computer-vision accuracy vs inspectors).
+
+## Cycle 3 — 2026-12-03 (scheduled run, 21:23 UTC)
+
+**Scored:** **P-001 resolved TRUE.** BTOS wave 202624 construction AI use 16.5% (SE 1.7) ≥ 15.0%; stated p 0.80, Brier 0.040. Running mean Brier 0.040 (n=1, too small to judge calibration).
+
+**Researched:** U-16 and U-17 (verification accuracy, provenance), U-07, U-20 and U-39 (vendor claims, adoption, pricing), U-12, U-13 and U-02 (severity, overruns, base rates). Chosen partly to stress-test the thesis given to the owner in chat on 2026-12-03 (value shifts to tamper-evident proof of work, sold to lenders).
+
+**Changed:**
+- **The thesis was partly wrong as stated.** "No vendor offers tamper-evident site evidence to lenders" was false: **Truepic Vision** already sells controlled capture to construction lenders and is embedded in Verisk, Guidewire and Cotality. Built and Land Gorilla offer self or remote inspection, and Pixel 10 signs photos natively. The risk is distribution and commoditization, not technology. A signature also proves who captured an image, not percent-complete.
+- Draw software is concentrated around Built (claims 300+ lenders, 14 of the top 25). No vendor outcome claim is independently measured.
+- Severity ≈57% for C&D vs ≈44% for other CRE; it falls as the drawn share rises. Losses are a downturn phenomenon (2015–19 NCO averaged −0.03%).
+- Fannie Mae already accepts virtual completion evidence (B4-1.2-05).
+
+**Predictions (append-only):** P-202 v2 0.55 → **0.75**; P-302 v2 0.35 → **0.30**. New: P-011 (NIST detector results by mid-2027, 0.55), P-306 (GSE/HUD accepts controlled-capture for draws by 2029, 0.35), P-307 (draw platforms absorb controlled capture by 2028, 0.65).
+
+**Not done:** BLS November jobs report (due 2026-12-04); EDGAR check of the named banks' filings.
+
+**Next cycle checks first:** BLS jobs (U-09); EDGAR for Zions / U.S. Bank / Fifth Third / Regions (U-07); U-08 AI RFI status; U-11 non-bank construction share; U-43 private credit defaults.
