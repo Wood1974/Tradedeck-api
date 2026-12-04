@@ -60,3 +60,25 @@ Append-only. One entry per run.
 **Not done:** BLS November jobs report (due 2026-12-04); EDGAR check of the named banks' filings.
 
 **Next cycle checks first:** BLS jobs (U-09); EDGAR for Zions / U.S. Bank / Fifth Third / Regions (U-07); U-08 AI RFI status; U-11 non-bank construction share; U-43 private credit defaults.
+
+## Cycle 4 — 2026-12-04 (scheduled, 21:23 UTC)
+
+**Checked:** U-09/U-24 (BLS Nov jobs, FRED wages), U-07 (SEC EDGAR), U-08, U-43, U-11. Evidence: `evidence/2026-12-04_jobs_wages_edgar.md`, `evidence/2026-12-04_ai_rfi_private_credit_nonbank.md`.
+
+**Changed:**
+- **Correction (audit trail):** cycle 1 recorded $32.75 as construction production AHE; it was total-private (AHETPI). Construction production AHE is $39.65 (Oct) / $39.89 (Nov 2026). Old evidence row flagged, not deleted; S9 and U-24 corrected.
+- U-09: construction employment flat ~8.37M Aug–Nov while construction pay +5.2% YoY vs +3.4% all-private — supply constraint, not weak demand. Conf 0.6→0.65.
+- U-07: EDGAR shows no bank naming Built in 10-K/10-Q/8-K 2024–26. Vendor outcome claims remain unverifiable from filings.
+- U-08: interagency AI RFI still not out. Two single-agency items appeared (OCC Bulletin 2026-54, Nov 4; FDIC IT-exam RFI, Dec 1, comments to 2027-01-15).
+- U-43: private-credit defaults look past peak (Fitch 6.3%→6.2%; Proskauer down two quarters); CRE CLO distress 28.2% vs CMBS 7.87%.
+- U-11: MSCI via press — non-banks 34% of 2025 construction originations (20% in 2023). Single vendor source seen only in snippets; RCA multifamily ~36% is consistent. Not yet a prediction anchor.
+
+**Ledger:** P-008 v1 superseded by v2 — same 0.45, wording clarified to *interagency* publication so OCC 2026-54 does not resolve it by ambiguity. No other changes.
+
+**Critique:** the 34% construction-origination figure, if right, means P-203 (all-CRE investor share ≥20% by 2031) is measuring the wrong thing for this project — construction is already well past 20%. Do not revise P-203 on a snippet; confirm MSCI primary first, then consider a construction-specific prediction. Strongest counter to the AI-draw thesis this cycle: no bank discloses vendor use in filings, so P-202 ("≥5 top-25 banks publicly named") depends on vendor press releases, which vendors control.
+
+**Score:** open 33, resolved 1, overdue 0. Mean Brier 0.040 (n=1, not meaningful).
+
+**No brief:** nothing changes a 5y/10y probability.
+
+**Next cycle checks first:** MSCI Capital Trends primary for the 34% (U-11); OCC 2026-54 text (U-08); JOLTS Oct (U-09); FDIC RFI comments; P-010 H.8 data due 2027-01-10.
