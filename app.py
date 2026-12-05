@@ -19,7 +19,7 @@ from auth import (
     get_job, is_job_owner, is_schedule_owner, require_auth,
     require_draw_access, require_draw_owner, require_draw_payee, utc_now_iso,
 )
-from config import escrow_enabled, get_env, jobs_page_size, max_image_bytes
+from config import escrow_enabled, get_env, max_image_bytes
 import draw_export_verify
 from checkr_api import checkr_bp
 from escrow import EscrowError, create_escrow_payment, mark_escrow_held, refund_escrow, release_escrow
@@ -64,47 +64,6 @@ def _error(message, status_code=400, details=None):
         response["details"] = details
     return jsonify(response), status_code
 
-
-def _extract_jwt_claims(token: str) -> dict:
-    """
-    Extract account_id and role from Supabase JWT token.
-
-    Args:
-        token: JWT token string
-
-    Returns:
-        dict with 'account_id' and 'role' keys, or empty dict if invalid
-    """
-    try:
-        user = supabase_admin.auth.get_user(token)
-        if not user or not user.user:
-            return {}
-
-        user_obj = user.user
-        account_id = getattr(user_obj, "id", None)
-        role = getattr(user_obj, "role", "user")
-
-        if not account_id:
-            return {}
-
-        return {
-            "account_id": account_id,
-            "role": role
-        }
-    except Exception:
-        return {}
-
-def _require_admin(f):
-    """Decorator to check admin role."""
-    from functools import wraps
-    @wraps(f)
-    def decorated_function(*args, **kwargs):
-        user_metadata = getattr(g.user, "user_metadata", {})
-        is_admin = getattr(g.user, "admin", False) or user_metadata.get("role") == "admin"
-        if not is_admin:
-            return _error("Admin role required", 403)
-        return f(*args, **kwargs)
-    return decorated_function
 
 def _require_escrow_enabled(f):
     """404 every escrow, draw and Stripe Connect route while escrow is off."""
@@ -197,42 +156,6 @@ def api_health():
     except Exception:
         log.exception("API health check failed")
         return jsonify({"status": "degraded", "version": "1.0", "database": "error"}), 503
-
-@app.route("/api/jobs", methods=["GET"])
-def get_jobs() -> dict:
-    """List jobs with optional trade, location, and status filters."""
-    trade = request.args.get("trade",""); location = request.args.get("location",""); status = request.args.get("status","open")
-    try:
-        limit = min(int(request.args.get("limit", jobs_page_size())), 100)
-        offset = max(int(request.args.get("offset", 0)), 0)
-    except ValueError:
-        return _error("limit and offset must be integers")
-    try:
-        query = supabase_admin.table("jobs").select("*", count="exact").eq("status", status).order("created_at", desc=True).range(offset, offset+limit-1)
-        if trade: query = query.eq("trade", trade)
-        if location:
-            location_str = str(location).strip()[:80]
-            if location_str:
-                query = query.ilike("location", f"%{location_str}%")
-        result = query.execute()
-        return jsonify({"jobs":result.data,"count":len(result.data),"total":result.count,"limit":limit,"offset":offset})
-    except Exception:
-        log.exception("Failed to fetch jobs")
-        return _error("Could not fetch jobs", 503)
-
-@app.route("/api/jobs", methods=["POST"])
-@require_auth
-def post_job() -> tuple:
-    """Create a new job posting."""
-    data = request.get_json(silent=True) or {}
-    missing = [f for f in ["title","trade","location"] if not data.get(f)]
-    if missing: return _error("Missing: " + ", ".join(missing))
-    try:
-        result = supabase_admin.table("jobs").insert({"owner_id":g.user_id,"title":str(data["title"])[:200],"trade":str(data["trade"])[:80],"location":str(data["location"])[:200],"description":str(data.get("description",""))[:5000],"budget":data.get("budget"),"status":"open"}).execute()
-        return jsonify({"success":True,"job":result.data[0]}), 201
-    except Exception:
-        log.exception("Failed to create job")
-        return _error("Could not create job", 500)
 
 @app.route("/stripe/connect/onboard", methods=["POST"])
 @_require_escrow_enabled
