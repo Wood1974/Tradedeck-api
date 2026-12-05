@@ -82,3 +82,20 @@ Append-only. One entry per run.
 **No brief:** nothing changes a 5y/10y probability.
 
 **Next cycle checks first:** MSCI Capital Trends primary for the 34% (U-11); OCC 2026-54 text (U-08); JOLTS Oct (U-09); FDIC RFI comments; P-010 H.8 data due 2027-01-10.
+
+## Cycle 5 — 2026-12-05 (scheduled, 21:23 UTC)
+
+**Checked:** U-11 (MSCI construction share, full article read), U-08 (OCC 2026-54 page). JOLTS Oct not yet released. Evidence: `evidence/2026-12-05_msci_construction_occ_si.md`.
+
+**Changed:**
+- U-11: the 34% (2025 construction originations, investor-driven lenders) is now read in full via The Real Deal citing MSCI. Conf 0.45→0.55. **Correction to cycle 4:** RCA is MSCI, so the "consistent second source" was the same data owner — the figure rests on one provider.
+- S4 note: the starting "~14%" likely was MSCI's private-debt-fund share of all CRE (14% in 2025), not the investor-driven category.
+- U-08: OCC 2026-54 sets no new standards for banks; it is an examiner resource. Interagency RFI still absent.
+
+**Ledger:** new P-204 (near): MSCI investor-driven share of 2026 construction originations ≥34%, p=0.45, resolves 2027-05-31.
+
+**Critique (P-204 and the non-bank thesis):** the case for a pause is two signals that each have another reading — the spring issuance drop could be a timing gap, and the Q3 bank C&D rise is one quarter. Against a pause: bank AD&C tightening for 19 straight quarters (NAHB −15.3) keeps pushing borrowers to funds. 0.45 is near a coin flip on purpose.
+
+**Score:** open 34, resolved 1, overdue 0. No brief: nothing moves a 5y/10y probability.
+
+**Next cycle checks first:** JOLTS Oct (U-09); P-010 H.8 (due 2027-01-10); Colorado SB 26-189 status (P-005, due 2027-01-15); FAA Part 108 (P-004).
