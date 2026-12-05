@@ -26,6 +26,15 @@ class FakeCheckr:
         return {"id": "inv_1", "invitation_url": "https://apply.checkr.com/invite/inv_1"}
 
 
+class FakeRefunds:
+    def __init__(self):
+        self.created = []
+
+    def create(self, **kw):
+        self.created.append(kw)
+        return SimpleNamespace(id="re_1")
+
+
 class FakeStripe:
     """Stands in for stripe.checkout.Session: records creates, serves retrievals."""
     def __init__(self):
@@ -44,7 +53,7 @@ class FakeStripe:
 def paid_session(user="user-1", status="paid", purpose="checkr_fee", amount=2500):
     class S(dict):
         pass
-    return S(payment_status=status, metadata={"user_id": user, "purpose": purpose}, amount_total=amount)
+    return S(payment_status=status, metadata={"user_id": user, "purpose": purpose}, amount_total=amount, payment_intent="pi_1")
 
 
 @pytest.fixture
@@ -60,6 +69,9 @@ def env(monkeypatch):
     fs = FakeStripe()
     fs.sessions["cs_ok"] = paid_session()
     monkeypatch.setattr(stripe.checkout, "Session", fs)
+    fr = FakeRefunds()
+    monkeypatch.setattr(stripe, "Refund", fr)
+    fs.refunds = fr
     db.tables["profiles"][0]["role"] = "contractor"
     app = Flask(__name__)
     app.register_blueprint(checkr_api.checkr_bp)
@@ -230,3 +242,48 @@ def test_failed_start_keeps_the_payment_usable_for_a_retry(env):
     assert env.db.tables["checkr_fees"][0].get("used_at") is None
     env.monkeypatch.setattr(checkr_api, "_checkr_post", good)
     assert env.client.post("/checkr/start", headers=AUTH, json={"session_id": "cs_ok"}).status_code == 201
+
+
+# ── refunds: only while the check has not started ────────────────────────────────────────────────────
+def test_refund_returns_the_fee_when_check_never_started(env):
+    r = env.client.post("/checkr/refund", headers=AUTH, json={"session_id": "cs_ok"})
+    assert r.status_code == 200 and r.get_json()["refunded"] is True
+    assert env.stripe.refunds.created == [{"payment_intent": "pi_1", "idempotency_key": "checkr-refund-cs_ok"}]
+    assert env.db.tables["checkr_fees"][0]["refunded_at"]
+
+
+def test_refund_is_idempotent(env):
+    env.client.post("/checkr/refund", headers=AUTH, json={"session_id": "cs_ok"})
+    r = env.client.post("/checkr/refund", headers=AUTH, json={"session_id": "cs_ok"})
+    assert r.status_code == 200 and r.get_json()["already"] is True
+    assert len(env.stripe.refunds.created) == 1
+
+
+def test_no_refund_once_the_check_started(env):
+    env.client.post("/checkr/start", headers=AUTH, json={"session_id": "cs_ok"})
+    r = env.client.post("/checkr/refund", headers=AUTH, json={"session_id": "cs_ok"})
+    assert r.status_code == 409 and r.get_json()["error"] == "check_started"
+    assert env.stripe.refunds.created == []
+
+
+def test_refunded_payment_cannot_start_a_check(env):
+    env.client.post("/checkr/refund", headers=AUTH, json={"session_id": "cs_ok"})
+    r = env.client.post("/checkr/start", headers=AUTH, json={"session_id": "cs_ok"})
+    assert r.status_code == 409 and r.get_json()["error"] == "payment_refunded"
+    assert env.checkr.calls == []
+
+
+def test_refund_needs_a_paid_session_of_this_user(env):
+    env.stripe.sessions["cs_other"] = paid_session(user="someone-else")
+    env.stripe.sessions["cs_unpaid"] = paid_session(status="unpaid")
+    for sid in ("cs_other", "cs_unpaid", "cs_missing", None):
+        assert env.client.post("/checkr/refund", headers=AUTH, json={"session_id": sid}).status_code == 402
+    assert env.stripe.refunds.created == []
+
+
+def test_stripe_refund_failure_is_502_and_not_marked_refunded(env):
+    def boom(**kw):
+        raise RuntimeError("stripe down")
+    env.monkeypatch.setattr(env.stripe.refunds, "create", boom)
+    assert env.client.post("/checkr/refund", headers=AUTH, json={"session_id": "cs_ok"}).status_code == 502
+    assert not env.db.tables["checkr_fees"][0].get("refunded_at")

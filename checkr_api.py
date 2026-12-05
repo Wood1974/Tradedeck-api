@@ -17,7 +17,8 @@ Fee (contractor pays, charged BEFORE the check runs):
   this service). GET /checkr/fee shows the breakdown, POST /checkr/pay returns the Checkout URL, and POST
   /checkr/start must carry the paid session_id: it is verified with Stripe (paid, this user, this purpose) and
   consumed once in the service-only table checkr_fees. If starting the check fails after payment, the same
-  session_id can be retried; refunds are NOT automated (the owner handles them in Stripe).
+  session_id can be retried, or POST /checkr/refund returns the whole fee (card refund via Stripe) as long as
+  the check was never started. Once a check has started the fee is not refundable here (Checkr has run it).
 While CHECKR_API_KEY or CHECKR_PACKAGE is unset, /checkr/start answers 503 {"error": "not_configured"} and the
 frontend shows its holding message, so the feature turns on by adding the env vars, with no code change.
 
@@ -171,7 +172,9 @@ def _verify_paid_session(session_id):
     if (session.get("payment_status") != "paid" or meta.get("purpose") != FEE_PURPOSE
             or meta.get("user_id") != str(g.user_id)):
         return False, (jsonify({"error": "payment_required"}), 402)
-    existing = g.supabase.table("checkr_fees").select("session_id,used_at").eq("session_id", session_id).limit(1).execute().data
+    existing = g.supabase.table("checkr_fees").select("session_id,used_at,refunded_at").eq("session_id", session_id).limit(1).execute().data
+    if existing and existing[0].get("refunded_at"):
+        return False, (jsonify({"error": "payment_refunded"}), 409)
     if existing and existing[0].get("used_at"):
         return False, (jsonify({"error": "payment_already_used"}), 409)
     if not existing:
@@ -180,6 +183,41 @@ def _verify_paid_session(session_id):
             "amount_cents": session.get("amount_total"), "paid_at": utc_now_iso(),
         }).execute()
     return True, None
+
+
+@checkr_bp.route("/refund", methods=["POST"])
+@require_auth
+def refund():
+    """Give the fee back (full amount, to the card) when the check was never started. Idempotent per session."""
+    session_id = (request.get_json(silent=True) or {}).get("session_id")
+    if not session_id or not isinstance(session_id, str):
+        return jsonify({"error": "payment_required"}), 402
+    try:
+        session = stripe.checkout.Session.retrieve(session_id)
+    except Exception:
+        log.exception("Could not retrieve Checkout session %s", session_id)
+        return jsonify({"error": "payment_required"}), 402
+    meta = session.get("metadata") or {}
+    if (session.get("payment_status") != "paid" or meta.get("purpose") != FEE_PURPOSE
+            or meta.get("user_id") != str(g.user_id)):
+        return jsonify({"error": "payment_required"}), 402
+    rows = g.supabase.table("checkr_fees").select("session_id,used_at,refunded_at").eq("session_id", session_id).limit(1).execute().data
+    if rows and rows[0].get("refunded_at"):
+        return jsonify({"refunded": True, "already": True}), 200
+    if rows and rows[0].get("used_at"):
+        return jsonify({"error": "check_started"}), 409
+    if not rows:
+        g.supabase.table("checkr_fees").insert({
+            "session_id": session_id, "user_id": str(g.user_id),
+            "amount_cents": session.get("amount_total"), "paid_at": utc_now_iso(),
+        }).execute()
+    try:
+        stripe.Refund.create(payment_intent=session.get("payment_intent"), idempotency_key=f"checkr-refund-{session_id}")
+    except Exception:
+        log.exception("Could not refund Checkr fee %s", session_id)
+        return jsonify({"error": "Could not refund right now. Try again later."}), 502
+    g.supabase.table("checkr_fees").update({"refunded_at": utc_now_iso()}).eq("session_id", session_id).execute()
+    return jsonify({"refunded": True}), 200
 
 
 @checkr_bp.route("/start", methods=["POST"])
