@@ -36,6 +36,7 @@ from flask import Blueprint, g, jsonify, request
 
 from auth import require_auth, utc_now_iso
 from config import get_env
+import utah_code
 
 log = logging.getLogger(__name__)
 takeoff_bp = Blueprint("takeoff", __name__, url_prefix="/takeoff")
@@ -55,8 +56,9 @@ SYSTEM = (
     "Rules you must follow:\n"
     "- You cannot measure from photos. Only treat a dimension as known if the user gave it or a plan states it. "
     "Otherwise give a range and say what it depends on.\n"
-    "- Never invent a measurement, a product brand, a permit number or a building-code section number. If code or "
-    "permits matter, say so as an assumption or a question ('check local code for ...'), without citing sections.\n"
+    "- Never invent a measurement, a product brand, a permit number or a building-code section number. Do NOT write code "
+    "section numbers anywhere. Instead choose code_topics from the allowed list for the work you see; TradeDeck attaches the "
+    "verified Utah references (2024 IBC, 2021 IRC) itself. If a rule might apply that is not in the list, say so as a question.\n"
     "- List EVERY assumption you made. List what you could not tell as questions in missing_info.\n"
     "- Give each material a confidence (low, medium, high) and a one-line basis (what in the input supports it).\n"
     "- The cost range is broad and labelled as such: materials plus typical labour for the Wasatch/Utah market. If "
@@ -82,6 +84,7 @@ TOOL = {
                 "notes": {"type": "string"}}, "required": ["trade", "description", "materials"]}},
             "assumptions": {"type": "array", "items": {"type": "string"}},
             "missing_info": {"type": "array", "items": {"type": "string"}},
+            "code_topics": {"type": "array", "items": {"type": "string", "enum": utah_code.TOPICS}},
             "cost_range": {"type": "object", "properties": {
                 "low_usd": {"type": "number"}, "high_usd": {"type": "number"}, "basis": {"type": "string"},
                 "confidence": {"type": "string", "enum": ["low", "medium", "high"]}}},
@@ -137,7 +140,7 @@ def _num(v):
     return x if x >= 0 and x < 1e9 else None
 
 
-def clean_result(raw):
+def clean_result(raw, county=None):
     """Never trust model output: bound sizes, drop malformed rows, fix reversed ranges."""
     out = {"summary": _s(raw.get("summary"), 800), "work_items": [], "assumptions": [], "missing_info": []}
     for it in (raw.get("work_items") or [])[:30]:
@@ -167,6 +170,13 @@ def clean_result(raw):
                 lo, hi = hi, lo
             out["cost_range"] = {"low_usd": lo, "high_usd": hi, "basis": _s(cr.get("basis"), 300),
                                  "confidence": cr.get("confidence") if cr.get("confidence") in ("low", "medium", "high") else "low"}
+    topics = [t for t in dict.fromkeys(raw.get("code_topics") or []) if t in utah_code.TOPICS][:20]
+    out["code_topics"] = topics
+    out["code_references"] = utah_code.references_for(topics)
+    snow = utah_code.snow_load_for_county(county) if "snow_load" in topics or "deck_design" in topics else []
+    if snow:
+        out["snow_load_reference"] = snow
+    out["code_disclaimer"] = utah_code.DISCLAIMER
     out["disclaimer"] = DISCLAIMER
     return out
 
@@ -229,10 +239,11 @@ def run():
             f"Project description: {_s(job.get('description'), 1500)}\n"
             f"Extra notes from the sender: {description or '(none)'}\n"
             f"Measurements the sender provided (treat only these as known):\n{meas}\n"
+            f"Utah code topics you may choose from: {', '.join(utah_code.TOPICS)}.\n"
             f"Sender role: {role}. Produce the draft takeoff.")
     try:
         raw_result, model = _call_model(blocks, text)
-        result = clean_result(raw_result)
+        result = clean_result(raw_result, job.get("county"))
     except Exception:
         log.exception("AI takeoff failed for %s", uid)
         return jsonify({"error": "Could not produce a takeoff right now. Your one run was not used. Try again later."}), 502

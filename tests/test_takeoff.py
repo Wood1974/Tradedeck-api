@@ -211,3 +211,47 @@ def test_owner_reads_their_own_and_a_contractors_own_run_is_never_shown_as_the_h
 
 def test_project_without_a_homeowner_draft_returns_null(env):
     assert env.client.get("/takeoff/for-project?job_id=job-1", headers=AUTH).get_json()["run"] is None
+
+
+# ── Utah code table ────────────────────────────────────────────────────────────────────────────────────────────
+import utah_code
+
+
+def test_code_table_rows_are_sourced_dated_and_from_the_adopted_codes():
+    allowed_hosts = ("https://le.utah.gov/", "https://codes.iccsafe.org/")
+    for r in utah_code.TABLE:
+        assert r["source_url"].startswith(allowed_hosts), r["id"]
+        assert r["verified_on"] == utah_code.VERIFIED_ON and r["summary"] and r["section"] and r["title"], r["id"]
+        assert r["code"] in ("IRC", "IBC", "Other codes"), r["id"]
+        assert r["edition"] in ("2021", "2024", "various"), r["id"]
+    assert len({r["id"] for r in utah_code.TABLE}) == len(utah_code.TABLE)
+    irc = [r for r in utah_code.TABLE if r["code"] == "IRC"]
+    assert irc and all(r["edition"] == "2021" for r in irc)           # the IRC edition Utah adopted
+    assert any(r["id"] == "adopt-ibc" and r["edition"] == "2024" for r in utah_code.TABLE)
+
+
+def test_snow_load_table_has_the_29_listed_towns():
+    assert len(utah_code.UTAH_GROUND_SNOW_LOAD) == 29
+    assert utah_code.snow_load_for_county("Wasatch County")[0]["ground_snow_load_psf"] == 60
+    assert utah_code.snow_load_for_county("Nowhere") == []
+
+
+def test_result_gets_verified_references_for_the_topics_the_model_chose(env):
+    env.calls.payload = dict(GOOD, code_topics=["stairs", "guards", "bogus_topic", "stairs"])
+    res = run(env).get_json()["result"]
+    assert res["code_topics"] == ["stairs", "guards"]
+    ids = {r["id"] for r in res["code_references"]}
+    assert {"irc-r311-7-5", "irc-r312-1", "adopt-irc", "adopt-ibc"} <= ids and "irc-r105-2-decks" not in ids
+    assert "building department" in res["code_disclaimer"]
+
+
+def test_snow_load_reference_attached_for_decks_in_a_listed_county(env):
+    env.calls.payload = dict(GOOD, code_topics=["deck_design"])
+    res = run(env).get_json()["result"]
+    assert res["snow_load_reference"][0]["town"] == "Heber City"      # job county is Wasatch
+
+
+def test_model_is_told_to_choose_topics_not_write_section_numbers(env):
+    run(env)
+    assert "code_topics" in takeoff_api.SYSTEM and "Do NOT write code section numbers" in takeoff_api.SYSTEM
+    assert "stairs" in env.calls.model[0][1]
