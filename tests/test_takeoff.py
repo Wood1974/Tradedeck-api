@@ -159,3 +159,9 @@ def test_mine_returns_only_the_callers_saved_run(env):
     assert env.client.get("/takeoff/mine?job_id=job-1", headers=AUTH).get_json()["run"]["role"] == "homeowner"
     env.db.tables["takeoff_runs"][0]["user_id"] = "someone-else"
     assert env.client.get("/takeoff/mine?job_id=job-1", headers=AUTH).get_json()["run"] is None
+
+
+def test_mine_says_whether_takeoffs_are_on_so_the_app_can_skip_uploading(env):
+    assert env.client.get("/takeoff/mine?job_id=job-1", headers=AUTH).get_json()["enabled"] is True
+    env.monkeypatch.delenv("TAKEOFF_ENABLED")
+    assert env.client.get("/takeoff/mine?job_id=job-1", headers=AUTH).get_json()["enabled"] is False

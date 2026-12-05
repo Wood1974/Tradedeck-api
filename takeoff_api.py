@@ -235,8 +235,9 @@ def run():
 @takeoff_bp.route("/mine", methods=["GET"])
 @require_auth
 def mine():
-    """The caller's saved takeoff for a project, if any (so a reload does not lose it and does not cost a run)."""
+    """Whether takeoffs are switched on, and the caller's saved takeoff for a project if any (a reload does not lose it
+or cost a run). The app asks this BEFORE uploading, so no photo is sent while the feature is off."""
     job_id = request.args.get("job_id", "")
     rows = g.supabase.table("takeoff_runs").select("id,role,result,created_at").eq("job_id", job_id).eq("user_id", str(g.user_id)) \
         .eq("status", "done").limit(1).execute().data
-    return jsonify({"run": rows[0] if rows else None})
+    return jsonify({"enabled": _enabled(), "run": rows[0] if rows else None})
