@@ -255,3 +255,46 @@ def test_model_is_told_to_choose_topics_not_write_section_numbers(env):
     run(env)
     assert "code_topics" in takeoff_api.SYSTEM and "Do NOT write code section numbers" in takeoff_api.SYSTEM
     assert "stairs" in env.calls.model[0][1]
+
+
+# ── sharing with invited contractors: measurements always (labelled), photos only if the homeowner chose ─────
+def seed_shared(env, share):
+    invited(env)
+    row = env.db.tables["takeoff_runs"][0]
+    row.update(description="Rotted deck, 3 steps", measurements={"Deck length": "20 ft"}, share_files=share,
+               files=["owner-9/job-1/a.jpg", "owner-9/job-1/plans.pdf"])
+    env.monkeypatch.setattr(takeoff_api, "_signed_url", lambda p: "https://signed.example/" + p.split("/")[-1])
+
+
+def test_contractor_gets_the_homeowners_notes_and_measurements_labelled_theirs(env):
+    seed_shared(env, False)
+    run = env.client.get("/takeoff/for-project?job_id=job-1", headers=AUTH).get_json()["run"]
+    assert run["homeowner_notes"] == "Rotted deck, 3 steps" and run["homeowner_measurements"] == {"Deck length": "20 ft"}
+    assert run["verified"] is False
+
+
+def test_photos_only_if_the_homeowner_shared_them(env):
+    seed_shared(env, False)
+    run = env.client.get("/takeoff/for-project?job_id=job-1", headers=AUTH).get_json()["run"]
+    assert run["photos_shared"] is False and run["photos"] == []
+    seed_shared(env, True)
+    run = env.client.get("/takeoff/for-project?job_id=job-1", headers=AUTH).get_json()["run"]
+    assert run["photos_shared"] is True
+    assert run["photos"] == [{"url": "https://signed.example/a.jpg", "kind": "image"}, {"url": "https://signed.example/plans.pdf", "kind": "pdf"}]
+    assert "owner-9/job-1" not in str(run)                                # signed links only, never storage paths
+
+
+def test_share_choice_is_stored_with_the_run_and_defaults_to_not_sharing(env):
+    run(env)
+    assert env.db.tables["takeoff_runs"][0]["share_files"] is False
+    env.db.tables["takeoff_runs"].clear()
+    run(env, share_files=True)
+    assert env.db.tables["takeoff_runs"][0]["share_files"] is True
+    env.db.tables["takeoff_runs"].clear()
+    run(env, share_files="yes")                                            # only a real true counts
+    assert env.db.tables["takeoff_runs"][0]["share_files"] is False
+
+
+def test_more_measurements_are_kept_and_bounded(env):
+    run(env, measurements={f"m{i}": "1 ft" for i in range(40)})
+    assert len(env.db.tables["takeoff_runs"][0]["measurements"]) == 30

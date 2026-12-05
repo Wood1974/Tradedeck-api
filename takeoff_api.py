@@ -14,7 +14,9 @@ Read-only by design (owner, Dec 2026): a stored takeoff is never edited. A homeo
 materials, quantities or costs, because a contractor who trusts an edited draft would be misled. The database refuses
 every UPDATE of takeoff_runs, and each result carries a SHA-256 fingerprint so a copy can be checked against the
 original. Invited contractors can READ the homeowner's draft (GET /takeoff/for-project), always marked unverified:
-the contractor decides the real materials and costs.
+the contractor decides the real materials and costs. They also get the homeowner's own notes and measurements (labelled
+the homeowner's, unverified) so there is no back-and-forth, and the photos too IF the homeowner ticked 'share' when
+uploading (one-hour signed links; never the bucket).
 
 Limits (owner, Dec 2026): ONE takeoff per homeowner per project and ONE per invited contractor per project. More for
 contractors would need a subscription, which does not exist; not built.
@@ -105,6 +107,16 @@ def _daily_cap():
         return DEFAULT_DAILY_CAP
 
 
+def _signed_url(path):
+    """One-hour link to a file in the private bucket (service role). None if it cannot be made."""
+    try:
+        r = g.supabase.storage.from_(BUCKET).create_signed_url(path, 3600)
+        return (r or {}).get("signedURL") or (r or {}).get("signedUrl")
+    except Exception:
+        log.exception("Could not sign %s", path)
+        return None
+
+
 def _download(path):
     return g.supabase.storage.from_(BUCKET).download(path)
 
@@ -190,7 +202,8 @@ def run():
     job_id, files = data.get("job_id"), data.get("files")
     description = _s(data.get("description"), 2000)
     measurements = data.get("measurements") if isinstance(data.get("measurements"), dict) else {}
-    measurements = {_s(k, 40): _s(v, 120) for k, v in list(measurements.items())[:12] if _s(v, 120)}
+    measurements = {_s(k, 80): _s(v, 120) for k, v in list(measurements.items())[:30] if _s(v, 120)}
+    share_files = data.get("share_files") is True
     if not job_id or not isinstance(files, list) or not 1 <= len(files) <= MAX_FILES:
         return jsonify({"error": f"Send 1 to {MAX_FILES} files"}), 400
 
@@ -252,7 +265,7 @@ def run():
 
     row = db.table("takeoff_runs").insert({"job_id": job_id, "user_id": uid, "role": role, "status": "done", "files": files,
                                           "description": description, "measurements": measurements, "result": result,
-                                          "model": model, "result_sha256": fingerprint(result)}).execute().data[0]
+                                          "model": model, "result_sha256": fingerprint(result), "share_files": share_files}).execute().data[0]
     return jsonify({"run_id": row.get("id"), "result": result, "fingerprint": fingerprint(result)}), 200
 
 
@@ -284,10 +297,20 @@ def for_project():
     is_owner = str(jobs[0].get("owner_id")) == uid
     if not is_owner and not db.table("job_invites").select("id").eq("job_id", job_id).eq("contractor_id", uid).eq("status", "invited").limit(1).execute().data:
         return jsonify({"error": "Project not found"}), 404
-    rows = db.table("takeoff_runs").select("id,result,result_sha256,created_at").eq("job_id", job_id).eq("role", "homeowner") \
-        .eq("status", "done").limit(1).execute().data
+    rows = db.table("takeoff_runs").select("id,result,result_sha256,created_at,description,measurements,files,share_files").eq("job_id", job_id) \
+        .eq("role", "homeowner").eq("status", "done").limit(1).execute().data
     if not rows:
         return jsonify({"run": None})
     r = rows[0]
-    return jsonify({"run": {"id": r["id"], "result": r["result"], "fingerprint": r.get("result_sha256"), "created_at": r.get("created_at"),
-                            "source": "homeowner", "verified": False, "notice": CONTRACTOR_NOTICE}})
+    run = {"id": r["id"], "result": r["result"], "fingerprint": r.get("result_sha256"), "created_at": r.get("created_at"),
+           "source": "homeowner", "verified": False, "notice": CONTRACTOR_NOTICE,
+           # what the homeowner typed: shown to contractors as the homeowner's own, unverified words and numbers
+           "homeowner_notes": r.get("description") or "", "homeowner_measurements": r.get("measurements") or {},
+           "photos_shared": bool(r.get("share_files")), "photos": []}
+    if r.get("share_files"):
+        # only when the homeowner chose to share them with the contractors they invite; short-lived links, never the bucket
+        for p in (r.get("files") or [])[:MAX_FILES]:
+            url = _signed_url(p)
+            if url:
+                run["photos"].append({"url": url, "kind": "pdf" if p.lower().endswith(".pdf") else "image"})
+    return jsonify({"run": run})

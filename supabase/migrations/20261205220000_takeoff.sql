@@ -30,6 +30,7 @@ create table if not exists public.takeoff_runs (
   measurements jsonb not null default '{}'::jsonb,
   result       jsonb,
   result_sha256 text,
+  share_files  boolean not null default false,   -- homeowner chose to let invited contractors see the photos/plans
   model        text,
   created_at   timestamptz not null default now()
 );
