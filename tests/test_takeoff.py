@@ -165,3 +165,49 @@ def test_mine_says_whether_takeoffs_are_on_so_the_app_can_skip_uploading(env):
     assert env.client.get("/takeoff/mine?job_id=job-1", headers=AUTH).get_json()["enabled"] is True
     env.monkeypatch.delenv("TAKEOFF_ENABLED")
     assert env.client.get("/takeoff/mine?job_id=job-1", headers=AUTH).get_json()["enabled"] is False
+
+
+# ── read-only drafts, fingerprint, contractor view ────────────────────────────────────────────────────
+def test_run_stores_and_returns_a_fingerprint_of_the_exact_result(env):
+    r = run(env).get_json()
+    row = env.db.tables["takeoff_runs"][0]
+    assert r["fingerprint"] == row["result_sha256"] == takeoff_api.fingerprint(r["result"])
+    changed = dict(r["result"], summary="edited")
+    assert takeoff_api.fingerprint(changed) != r["fingerprint"]
+
+
+def test_fingerprint_ignores_key_order(env):
+    assert takeoff_api.fingerprint({"a": 1, "b": [1, 2]}) == takeoff_api.fingerprint({"b": [1, 2], "a": 1})
+
+
+def invited(env, status="invited"):
+    env.db.tables["takeoff_runs"] = [{"id": "r1", "job_id": "job-1", "user_id": "owner-9", "role": "homeowner", "status": "done",
+                                      "result": {"summary": "S"}, "result_sha256": "abc", "created_at": "t", "files": ["owner-9/job-1/secret.jpg"]}]
+    env.db.tables["jobs"][0]["owner_id"] = "owner-9"
+    env.db.tables["job_invites"].append({"id": "i1", "job_id": "job-1", "contractor_id": "user-1", "status": status})
+
+
+def test_invited_contractor_reads_the_homeowners_draft_unverified_and_without_files(env):
+    invited(env)
+    body = env.client.get("/takeoff/for-project?job_id=job-1", headers=AUTH).get_json()["run"]
+    assert body["result"] == {"summary": "S"} and body["verified"] is False and body["source"] == "homeowner"
+    assert body["fingerprint"] == "abc" and "You decide the real materials" in body["notice"]
+    assert "files" not in body and "secret" not in str(body)
+
+
+def test_uninvited_or_declined_contractor_cannot_read_it(env):
+    invited(env, status="declined")
+    assert env.client.get("/takeoff/for-project?job_id=job-1", headers=AUTH).status_code == 404
+    env.db.tables["job_invites"].clear()
+    assert env.client.get("/takeoff/for-project?job_id=job-1", headers=AUTH).status_code == 404
+
+
+def test_owner_reads_their_own_and_a_contractors_own_run_is_never_shown_as_the_homeowners(env):
+    run(env)                                                    # user-1 is the owner here
+    assert env.client.get("/takeoff/for-project?job_id=job-1", headers=AUTH).get_json()["run"]["source"] == "homeowner"
+    env.db.tables["takeoff_runs"][0]["role"] = "contractor"
+    assert env.client.get("/takeoff/for-project?job_id=job-1", headers=AUTH).get_json()["run"] is None
+
+
+def test_project_without_a_homeowner_draft_returns_null(env):
+    assert env.client.get("/takeoff/for-project?job_id=job-1", headers=AUTH).get_json()["run"] is None

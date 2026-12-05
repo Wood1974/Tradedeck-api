@@ -10,6 +10,12 @@ POST /takeoff/run {job_id, files, description, measurements}. We check the calle
 one run per project is unused, that every file lives in their own folder, then ask Claude (vision) for a structured
 answer, sanitise it, store it in takeoff_runs (service-role only) and return it.
 
+Read-only by design (owner, Dec 2026): a stored takeoff is never edited. A homeowner may keep a copy but cannot change
+materials, quantities or costs, because a contractor who trusts an edited draft would be misled. The database refuses
+every UPDATE of takeoff_runs, and each result carries a SHA-256 fingerprint so a copy can be checked against the
+original. Invited contractors can READ the homeowner's draft (GET /takeoff/for-project), always marked unverified:
+the contractor decides the real materials and costs.
+
 Limits (owner, Dec 2026): ONE takeoff per homeowner per project and ONE per invited contractor per project. More for
 contractors would need a subscription, which does not exist; not built.
 
@@ -20,6 +26,8 @@ Configuration (Render env):
   TAKEOFF_DAILY_CAP  - optional; total successful runs per UTC day across all users. Default 40: a cost ceiling.
 """
 import base64
+import hashlib
+import json
 import logging
 import os
 from datetime import datetime, timezone
@@ -110,6 +118,11 @@ def _call_model(blocks, text):
         if getattr(b, "type", None) == "tool_use":
             return dict(b.input), model
     raise ValueError("model returned no takeoff")
+
+
+def fingerprint(result):
+    """SHA-256 of the canonical JSON of a result: lets a copy be checked against the stored original."""
+    return hashlib.sha256(json.dumps(result, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
 def _s(v, n):
@@ -228,16 +241,42 @@ def run():
 
     row = db.table("takeoff_runs").insert({"job_id": job_id, "user_id": uid, "role": role, "status": "done", "files": files,
                                           "description": description, "measurements": measurements, "result": result,
-                                          "model": model}).execute().data[0]
-    return jsonify({"run_id": row.get("id"), "result": result}), 200
+                                          "model": model, "result_sha256": fingerprint(result)}).execute().data[0]
+    return jsonify({"run_id": row.get("id"), "result": result, "fingerprint": fingerprint(result)}), 200
 
 
 @takeoff_bp.route("/mine", methods=["GET"])
 @require_auth
 def mine():
     """Whether takeoffs are switched on, and the caller's saved takeoff for a project if any (a reload does not lose it
-or cost a run). The app asks this BEFORE uploading, so no photo is sent while the feature is off."""
+    or cost a run). The app asks this BEFORE uploading, so no photo is sent while the feature is off."""
     job_id = request.args.get("job_id", "")
-    rows = g.supabase.table("takeoff_runs").select("id,role,result,created_at").eq("job_id", job_id).eq("user_id", str(g.user_id)) \
+    rows = g.supabase.table("takeoff_runs").select("id,role,result,result_sha256,created_at").eq("job_id", job_id) \
+        .eq("user_id", str(g.user_id)).eq("status", "done").limit(1).execute().data
+    run = dict(rows[0], fingerprint=rows[0].get("result_sha256")) if rows else None
+    return jsonify({"enabled": _enabled(), "run": run})
+
+
+CONTRACTOR_NOTICE = ("This is an AI draft made from the homeowner's photos and notes. Nobody has verified it, and the "
+                     "homeowner could not edit it. You decide the real materials, quantities and costs.")
+
+
+@takeoff_bp.route("/for-project", methods=["GET"])
+@require_auth
+def for_project():
+    """The HOMEOWNER's takeoff for a project, exactly as generated, for the project's owner and the contractors they
+    invited (not declined). Never the uploaded files, never anyone's edits (there are none)."""
+    job_id, uid, db = request.args.get("job_id", ""), str(g.user_id), g.supabase
+    jobs = db.table("jobs").select("id,owner_id,source").eq("id", job_id).limit(1).execute().data
+    if not jobs or jobs[0].get("source") != "tradedeck":
+        return jsonify({"error": "Project not found"}), 404
+    is_owner = str(jobs[0].get("owner_id")) == uid
+    if not is_owner and not db.table("job_invites").select("id").eq("job_id", job_id).eq("contractor_id", uid).eq("status", "invited").limit(1).execute().data:
+        return jsonify({"error": "Project not found"}), 404
+    rows = db.table("takeoff_runs").select("id,result,result_sha256,created_at").eq("job_id", job_id).eq("role", "homeowner") \
         .eq("status", "done").limit(1).execute().data
-    return jsonify({"enabled": _enabled(), "run": rows[0] if rows else None})
+    if not rows:
+        return jsonify({"run": None})
+    r = rows[0]
+    return jsonify({"run": {"id": r["id"], "result": r["result"], "fingerprint": r.get("result_sha256"), "created_at": r.get("created_at"),
+                            "source": "homeowner", "verified": False, "notice": CONTRACTOR_NOTICE}})
