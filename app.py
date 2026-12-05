@@ -22,6 +22,7 @@ from auth import (
 from config import escrow_enabled, get_env, max_image_bytes
 import draw_export_verify
 from checkr_api import checkr_bp
+from invites_api import invites_bp
 from escrow import EscrowError, create_escrow_payment, mark_escrow_held, refund_escrow, release_escrow
 
 config.validate_env()
@@ -32,6 +33,7 @@ app.config["MAX_CONTENT_LENGTH"] = max_image_bytes() * 2
 CORS(app, origins=config.allowed_origins(), supports_credentials=True,
      allow_headers=["Authorization", "Content-Type"], methods=["GET", "POST", "OPTIONS"])
 app.register_blueprint(checkr_bp)
+app.register_blueprint(invites_bp)
 
 stripe.api_key           = os.environ["STRIPE_SECRET_KEY"]
 STRIPE_WEBHOOK_SECRET     = os.environ["STRIPE_WEBHOOK_SECRET"]
