@@ -99,3 +99,15 @@ Append-only. One entry per run.
 **Score:** open 34, resolved 1, overdue 0. No brief: nothing moves a 5y/10y probability.
 
 **Next cycle checks first:** JOLTS Oct (U-09); P-010 H.8 (due 2027-01-10); Colorado SB 26-189 status (P-005, due 2027-01-15); FAA Part 108 (P-004).
+
+## Cycle 6 — 2026-12-06 (scheduled, Sunday)
+
+**Checked:** P-005 (Colorado), P-004 (FAA Part 108). JOLTS Oct not yet out. Evidence: `evidence/2026-12-06_colorado_faa.md`.
+
+**Ledger:** P-005 v1 → v2, 0.60 → 0.85. The Colorado AG adopted the implementing rules on 2026-11-19 (SOS eDocket, IND; two law firms), which closes the main "wrong if" path. Residual risk: injunction or special-session delay. P-004 unchanged at 0.55: still at OIRA, statutory deadline 2026-12-07, every earlier target missed.
+
+**Critique (P-005 at 0.85):** "takes effect" and "is enforced" differ — enforcement depends on the AG, and a federal preemption push against state AI laws could produce a suit or stay quickly. 0.85, not 0.95, prices that in.
+
+**Score:** open 34, resolved 1, overdue 0. No brief.
+
+**Next cycle checks first:** Federal Register for Part 108 after 2026-12-07 (P-004); JOLTS Oct (U-09); Colorado Register publication of 4 CCR 904-6; H.8 (P-010, 2027-01-10).
