@@ -2,7 +2,7 @@
 
 Ranked by **DI** (decision impact, 1–5: how much the answer would move a prediction a lender, builder or investor acts on). Ties are broken by how soon the question can resolve, since early answers produce scoring data sooner. **Conf** = confidence in the current answer (0–1). Rows are never deleted. Answered rows move to "resolved" with the cycle and date. Change history is in `cycle_log.md`.
 
-Last updated: cycle 5, 2026-12-05.
+Last updated: cycle 7, 2026-12-07.
 
 ## Queue (cycle 2 takes the top 5 not marked ✔)
 
@@ -56,3 +56,5 @@ Last updated: cycle 5, 2026-12-05.
 ## Resolved
 
 None yet. The starting-context checks are recorded in `starting_context.md`.
+| U-45 | Regulation | Will Utah extend its AI Policy Act (13-72, repeal 2027-07-01) and do lenders or draw vendors use its regulatory mitigation agreements (HB 320)? | Utah as a permissive test market vs Colorado ADMT (P-005, P-012) | le.utah.gov; Office of AI Policy | Interim draft extends to 2037 (Maloy); HB 320 mitigation agreements in effect 2026-05-06; no lender participant found (cycle 7) | 0.6 | 3 | 2027 general session (Jan–Mar) |
+| U-46 | Lending | Can Utah's State Construction Registry (preliminary notices, construction-loan and default notices within 5 business days) serve as a leading indicator of C&D stress and a reference for automated draw review? | P-002, P-302; draw-fraud baseline (U-?) | secure.utah.gov/scr; DOPL | Statute requires the filings (38-1a-501, -601, -602); bulk access and counts not checked (cycle 7) | 0.3 | 3 | DOPL / SCR data request terms |

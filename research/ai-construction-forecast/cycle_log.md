@@ -111,3 +111,15 @@ Append-only. One entry per run.
 **Score:** open 34, resolved 1, overdue 0. No brief.
 
 **Next cycle checks first:** Federal Register for Part 108 after 2026-12-07 (P-004); JOLTS Oct (U-09); Colorado Register publication of 4 CCR 904-6; H.8 (P-010, 2027-01-10).
+
+## Cycle 7 — 2026-12-07 (owner asked: "Utah law")
+
+**Reading taken:** the owner wants Utah's legal position covered in the forecast (the owner's business is Utah-based). Scope chosen: Utah AI law plus Utah construction-lien and construction-loan statutes. Evidence: `evidence/2026-12-07_utah_law.md`.
+
+**Changed:** new U-45 (Utah AI Policy Act extension and HB 320 mitigation agreements) and U-46 (State Construction Registry as data source). New P-012: Utah extends 13-72 beyond 2027-07-01, p=0.85, resolves 2027-04-15.
+
+**Critique (P-012 at 0.85):** an interim draft is not a bill. Utah has extended once and expanded the program since, which supports a high number; the main risk is the Act being replaced by a differently structured chapter, handled in the resolution note. Federal preemption of state AI law would not stop Utah extending its own sandbox.
+
+**Not verified:** final status of 2026 HB 286 and HB 276; the exact mortgage-priority exception in 38-1a-503(2)(b); SCR bulk-data terms.
+
+**Next cycle checks first:** Federal Register for Part 108 (deadline today, P-004); JOLTS Oct (U-09); SCR data-access terms (U-46).

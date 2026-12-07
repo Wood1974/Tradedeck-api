@@ -1,8 +1,8 @@
 # Calibration table
 
-Generated 2026-12-06 by `score.py` from `predictions_ledger.csv`. Do not edit by hand.
+Generated 2026-12-07 by `score.py` from `predictions_ledger.csv`. Do not edit by hand.
 
-Open predictions: 34. Resolved: 1. Open past their resolution date (score these next): 0.
+Open predictions: 35. Resolved: 1. Open past their resolution date (score these next): 0.
 
 Mean Brier score: **0.040** (0 = perfect, 0.25 = always saying 50%).
 
