@@ -2,7 +2,7 @@
 
 Ranked by **DI** (decision impact, 1–5: how much the answer would move a prediction a lender, builder or investor acts on). Ties are broken by how soon the question can resolve, since early answers produce scoring data sooner. **Conf** = confidence in the current answer (0–1). Rows are never deleted. Answered rows move to "resolved" with the cycle and date. Change history is in `cycle_log.md`.
 
-Last updated: cycle 7, 2026-12-07.
+Last updated: cycle 8, 2026-12-07.
 
 ## Queue (cycle 2 takes the top 5 not marked ✔)
 
@@ -53,7 +53,7 @@ Last updated: cycle 7, 2026-12-07.
 | U-43 | Macro | How does private-credit stress feed through to construction lending from debt funds? | Non-bank share could reverse | Fitch PCDR; Proskauer; KBRA; Trepp; CRED iQ | Corporate defaults past peak but high (Fitch 6.2% Oct, Proskauer 2.41% Q3 falling). CRE CLO distress 28.2% (Aug) vs CMBS delinquency 7.87% (Oct). No construction breakout (cycle 4) | 0.5 | 4 | Fitch monthly; Trepp CLO |
 | U-44 | Adoption | Is AI use actually substituting labor in construction (headcount effects)? | Labor-gap and productivity calls | BTOS Q9/Q10 | BTOS Nov 2026: AI raised headcount at 3.6% of firms, lowered at 2.5%, no change 90.5% | 0.8 | 3 | BTOS each wave |
 | U-45 | Regulation | Will Utah extend its AI Policy Act (13-72, repeal 2027-07-01) and do lenders or draw vendors use its regulatory mitigation agreements (HB 320)? | Utah as a permissive test market vs Colorado ADMT (P-005, P-012) | le.utah.gov; Office of AI Policy | Interim draft extends to 2037 (Maloy); HB 320 mitigation agreements in effect 2026-05-06; no lender participant found (cycle 7) | 0.6 | 3 | 2027 general session (Jan–Mar) |
-| U-46 | Lending | Can Utah's State Construction Registry (preliminary notices, construction-loan and default notices within 5 business days) serve as a leading indicator of C&D stress and a reference for automated draw review? | P-002, P-302; draw-fraud baseline (U-?) | secure.utah.gov/scr; DOPL | Statute requires the filings (38-1a-501, -601, -602); bulk access and counts not checked (cycle 7) | 0.3 | 3 | DOPL / SCR data request terms |
+| U-46 | Lending | Can Utah's State Construction Registry (preliminary notices, construction-loan and default notices within 5 business days) serve as a leading indicator of C&D stress and a reference for automated draw review? | P-002, P-302; draw-fraud baseline | secure.utah.gov/scr; DOPL; rule R156-38b | Statute requires the filings (38-1a-501, -601, -602); free-account online database; R156-38b has "User" and "Public Access to SCR Data" sections, text not yet read (cycle 8) | 0.35 | 3 | Read R156-38b access sections on adminrules.utah.gov |
 
 ## Resolved
 

@@ -123,3 +123,17 @@ Append-only. One entry per run.
 **Not verified:** final status of 2026 HB 286 and HB 276; the exact mortgage-priority exception in 38-1a-503(2)(b); SCR bulk-data terms.
 
 **Next cycle checks first:** Federal Register for Part 108 (deadline today, P-004); JOLTS Oct (U-09); SCR data-access terms (U-46).
+
+## Cycle 8 — 2026-12-07 (scheduled, 21:23 UTC)
+
+**Checked:** P-004 (Part 108 deadline), U-46 (SCR access). JOLTS Oct not yet released. Evidence: `evidence/2026-12-07b_part108_scr.md`.
+
+**Ledger:** P-004 v1 → v2, 0.55 → 0.45: the statutory deadline passed with no rule; it has sat at OIRA five months.
+
+**Critique (P-004 at 0.45):** missing a statutory deadline is routine and carries no penalty, so it is weak evidence on its own; the stronger signal is five months at OIRA with no movement. Arguing the other way: OIRA reviews often end abruptly, and the FAA is already enabling BVLOS by other routes (Tulsa network), which lowers the cost of further delay for the agency.
+
+**U-46:** the SCR access rule (R156-38b) exists with public-access sections; text not read (page timed out). Not stated as accessible until read.
+
+**Score:** open 35, resolved 1, overdue 0. No brief.
+
+**Next cycle checks first:** R156-38b access sections (adminrules.utah.gov); JOLTS Oct (U-09); P-010 H.8 (2027-01-10).
