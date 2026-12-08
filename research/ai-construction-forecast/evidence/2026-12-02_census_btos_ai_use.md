@@ -20,3 +20,6 @@ Readings:
 - Construction roughly doubled in 2026 (8.3% → ~16%) but plateaued since August (15.4–17.2% over the last six waves) and stays at ~0.65x the all-business rate.
 - Third-party figures (16.8%, 15.2%, 15.4%) are consistent with this; the Minneapolis Fed "<10%" reflects spring-2026 waves.
 - Next release: wave 202624 (2026-11-16 → 11-29), published **2026-12-03**. Used to resolve P-001.
+
+## Update 2026-12-03 (cycle 3)
+Wave 202624 (2026-11-16 → 11-29), Sector.xlsx downloaded 2026-12-03: construction **16.5%** (SE 1.70). National.xlsx did not yet include 202624 at download (latest national 25.0%, wave 202623). P-001 resolved TRUE.

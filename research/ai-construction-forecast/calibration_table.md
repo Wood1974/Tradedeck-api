@@ -1,10 +1,10 @@
 # Calibration table
 
-Generated 2026-12-02 by `score.py` from `predictions_ledger.csv`. Do not edit by hand.
+Generated 2026-12-08 by `score.py` from `predictions_ledger.csv`. Do not edit by hand.
 
-Open predictions: 29. Resolved: 0. Open past their resolution date (score these next): 0.
+Open predictions: 35. Resolved: 1. Open past their resolution date (score these next): 0.
 
-Mean Brier score: n/a — nothing has resolved yet.
+Mean Brier score: **0.040** (0 = perfect, 0.25 = always saying 50%).
 
 | Bucket | Resolved | Came true | Hit rate | Mean stated p |
 |---|---|---|---|---|
@@ -16,5 +16,5 @@ Mean Brier score: n/a — nothing has resolved yet.
 | 50–60% | 0 | 0 | – | – |
 | 60–70% | 0 | 0 | – | – |
 | 70–80% | 0 | 0 | – | – |
-| 80–90% | 0 | 0 | – | – |
+| 80–90% | 1 | 1 | 100% | 80% |
 | 90–100% | 0 | 0 | – | – |

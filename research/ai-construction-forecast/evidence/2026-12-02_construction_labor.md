@@ -11,7 +11,7 @@ Gathered by a research sub-agent from fetched pages and search results.
 | AIA consensus (Jul 2026) | Nonres −0.3% 2026, +3.0% 2027; commercial ex-data-centers ~−1%/+1%; manufacturing −11.6% 2026 | aia.org | TA |
 | ABC labor gap | 349k (2026), 456k (2027); prior 546k/501k/439k; >half = retirements | ABC 2026-01-15 + methodology PDF | TA |
 | Age 55+ | 22.2% of construction employment, 2025 (11.5% in 2003) | BLS CPS table 18b | IND |
-| Employment/wages | Oct 2026 8.367M (−3k m/m); production AHE $32.75; all-employee $42.03 | BLS Employment Situation 2026-11-06 | IND |
+| Employment/wages | Oct 2026 8.367M (−3k m/m); production AHE $32.75 **[WRONG — total private, see 2026-12-04_jobs_wages_edgar.md; construction = $39.65]**; all-employee $42.03 | BLS Employment Situation 2026-11-06 | IND |
 | Job openings | 298k Sep 2026, rate 3.4% (2.4% a year earlier); hiring fell | JOLTS (ALFRED JTS2300JOL); NAHB | IND / TA |
 | Causal studies of AI in construction | **None found** (no RCT or DiD for US AI/drones/software). Analogues: HK mandatory-BIM DiD (ECAM 2023, self-reported); Singapore BIM no edge | ECAM 2023 etc. | IND (academic) |
 | Off-site share | Single-family 2025 modular ~1%, modular+panelized ~3%; MBI 6.64% of 2023 starts (broader) | NAHB/Census SOC 2026-10; MBI | TA |
