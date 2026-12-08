@@ -22,6 +22,7 @@ from auth import (
 from config import escrow_enabled, get_env, max_image_bytes
 import draw_export_verify
 from checkr_api import checkr_bp
+from invites_api import invites_bp
 from takeoff_api import takeoff_bp
 from escrow import EscrowError, create_escrow_payment, mark_escrow_held, refund_escrow, release_escrow
 
