@@ -147,3 +147,31 @@ Append-only. One entry per run.
 **Ledger:** no change. U-46 updated (conf 0.35 → 0.5).
 
 **Next cycle checks first:** designated agent fee schedule (U-46); DOPL licence lookup terms; JOLTS Oct (U-09); P-010 H.8 (2027-01-10).
+
+## Cycle 10 — 2026-12-08 (scheduled; PR #48 merged, branch restarted from main)
+
+**Checked:**
+- JOLTS for October, released Dec 1. Construction openings were 259k, down 51k from September but up 63k on the year. Layoffs were 180k, up 33k, and the separations rate was 4.7%.
+- The State Construction Registry fee page shows its table only after a Utah.gov login.
+
+Evidence: `evidence/2026-12-08b_jolts_oct_scr_fees.md`.
+
+**Scored:** nothing due (open=35, resolved=1, overdue=0).
+
+**Register:**
+- U-09 confidence 0.65 → 0.6. Rising layoffs mean demand is softening on top of supply limits.
+- U-46 next step: the fee table needs a logged-in account, which is an owner step, or a question to the designated agent.
+
+**Critique of the strongest call, P-003 (2026 a down year, 0.88):**
+- Jan–Oct is -2.8% YoY. To flip, Nov–Dec would need roughly +14% YoY on combined spending.
+- October "rebounded above forecasts" (Haver), but by about 1%.
+- The real risk is the annual revision in the July 2027 release. The resolution source is the release with December data, so that revision does not affect this resolution.
+- Keep at 0.88.
+
+**No brief:** nothing material changed.
+
+**Next cycle checks first:**
+- DOPL licence lookup terms of use (carried forward).
+- Census C30 November data, due about Jan 2.
+- P-010 H.8 (2027-01-10).
+- JOLTS November (U-09).
