@@ -137,3 +137,13 @@ Append-only. One entry per run.
 **Score:** open 35, resolved 1, overdue 0. No brief.
 
 **Next cycle checks first:** R156-38b access sections (adminrules.utah.gov); JOLTS Oct (U-09); P-010 H.8 (2027-01-10).
+
+## Cycle 9 — 2026-12-08 (owner said "Yes" to going deeper on the Utah registry for TradeDeck draw checks)
+
+**Checked:** Utah Code 38-1a Part 2 (registry access), 38-11 (residence lien restriction), 38-1a-802 (waiver forms), R156-38b. Statute text read directly. Evidence: `evidence/2026-12-08_utah_scr_lien_protection.md`. Memo: `memos/2026-12-08_utah_lien_draw_check.md` (new `memos/` folder for owner decision memos, so briefs stay forecast-only).
+
+**Finding:** registry is a public record; bulk access is through the designated agent for a fee. More important: Utah bars sub liens on owner-occupied homes when the owner has a written contract with a **licensed** GC and paid in full — TradeDeck leaves the licence self-reported, which is the weak link.
+
+**Ledger:** no change. U-46 updated (conf 0.35 → 0.5).
+
+**Next cycle checks first:** designated agent fee schedule (U-46); DOPL licence lookup terms; JOLTS Oct (U-09); P-010 H.8 (2027-01-10).
