@@ -175,3 +175,30 @@ Evidence: `evidence/2026-12-08b_jolts_oct_scr_fees.md`.
 - Census C30 November data, due about Jan 2.
 - P-010 H.8 (2027-01-10).
 - JOLTS November (U-09).
+
+## Cycle 11 — 2026-12-09 (scheduled)
+
+**Checked:** the DOPL licence lookup's terms and data access, carried over from cycle 10.
+- The lookup is protected by reCAPTCHA and falls under Utah.gov's general terms.
+- DOPL sells an official licensee list through Utah.gov Data Request. It includes contractor classifications, status, expiry date and discipline. It costs $0.01 per record for the full list, or $5 minimum for a search.
+
+Evidence: `evidence/2026-12-09_dopl_licence_data.md`. Addendum added to `memos/2026-12-08_utah_lien_draw_check.md`.
+
+**Scored:** nothing due (open=35, resolved=1, overdue=0).
+
+**Register:** no confidence changes. This finding is about the TradeDeck product, not the forecast.
+
+**Critique of P-002 (bank C&D noncurrent rate keeps rising, 0.70):**
+- It rests on 0.92% in Q4 2025 rising to 1.02% in Q3 2026, plus tightening standards.
+- Risks:
+  - Q4 charge-offs can bring the noncurrent rate down, because banks write loans off rather than carry them.
+  - Easing in Fed funds during 2026 lowers carry costs.
+- Keep 0.70. Recheck the threshold logic at the Feb 2027 QBP re-forecast: noncurrent below 1.00% resolves no.
+
+**No brief:** nothing material for the forecast.
+
+**Next cycle checks first:**
+- Census C30 November data (around Jan 2).
+- P-010 H.8 (2027-01-10).
+- JOLTS November (U-09).
+- DOPL list refresh frequency, via the Data Request page or a public FAQ.

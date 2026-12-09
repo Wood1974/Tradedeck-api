@@ -30,3 +30,16 @@ Do 1 and 2 now (no cost, no data change). Decide on 3 (it changes what is shown 
 - Approve the contract wording after a Utah lawyer reviews it (the consent text already needs that review).
 - Decide whether a licence-checked field is shown publicly.
 - Any paid data request to the SCR designated agent.
+
+## Addendum, 2026-12-09 (cycle 11): automating the licence check
+
+DOPL sells an official licensee list through Utah.gov Data Request. It can be filtered to contractor classifications and active or expired status. Fields: licence number, status, issue and expiry dates, disciplinary action and docket numbers. Price: $0.01 per record for the full list, or $5 minimum for a search, which includes 200 records, then $0.03 per record. Evidence: `evidence/2026-12-09_dopl_licence_data.md`.
+
+**Recommendation:**
+- Keep the manual check that is built in Tradeneck PR #105 for launch.
+- Once there are contractors to check, buy the contractor list on a schedule, for example monthly.
+- Re-check every listed number against it automatically. This would also catch expiries and discipline, which the manual check misses between visits.
+
+**Owner decisions:**
+- The spend (record count unknown until ordered).
+- Asking dopllist@utah.gov about refresh frequency and reuse terms before building on it.

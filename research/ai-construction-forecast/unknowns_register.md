@@ -2,7 +2,7 @@
 
 Ranked by **DI** (decision impact, 1–5: how much the answer would move a prediction a lender, builder or investor acts on). Ties are broken by how soon the question can resolve, since early answers produce scoring data sooner. **Conf** = confidence in the current answer (0–1). Rows are never deleted. Answered rows move to "resolved" with the cycle and date. Change history is in `cycle_log.md`.
 
-Last updated: cycle 10, 2026-12-08.
+Last updated: cycle 11, 2026-12-09.
 
 ## Queue (cycle 2 takes the top 5 not marked ✔)
 
