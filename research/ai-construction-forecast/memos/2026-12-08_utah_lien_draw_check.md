@@ -43,3 +43,10 @@ DOPL sells an official licensee list through Utah.gov Data Request. It can be fi
 **Owner decisions:**
 - The spend (record count unknown until ordered).
 - Asking dopllist@utah.gov about refresh frequency and reuse terms before building on it.
+
+**Caveat added 2026-12-10 (cycle 12).** Utah's rule on DOPL licensee lists (R156-1-106, as amended in 2024) makes requesters agree not to disclose or disseminate the list beyond their own staff. It is unclear whether that term covers the plain public list or only lists that include contact details. Until DOPL answers:
+- Treat the list as a way to re-check numbers internally only.
+- Keep the public badge to TradeDeck's own result: "active, checked <date>".
+- Ask DOPL before showing the licensee name from DOPL to homeowners.
+
+Evidence: `evidence/2026-12-10_dopl_list_terms.md`.

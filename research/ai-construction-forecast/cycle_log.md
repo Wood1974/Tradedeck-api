@@ -202,3 +202,28 @@ Evidence: `evidence/2026-12-09_dopl_licence_data.md`. Addendum added to `memos/2
 - P-010 H.8 (2027-01-10).
 - JOLTS November (U-09).
 - DOPL list refresh frequency, via the Data Request page or a public FAQ.
+
+## Cycle 12 — 2026-12-10 (scheduled)
+
+**Checked:** DOPL list terms and price, from a second source.
+- The Legislature's fee schedule confirms the prices: $5 for the first 200 records, $0.03 each after that, $0.01 per record for the full list.
+- The licensee-list rule R156-1-106 (2024 amendment) says requesters must not disclose or disseminate the data. It is unclear whether this covers the plain public list.
+- The contractor record count could not be read.
+
+Evidence: `evidence/2026-12-10_dopl_list_terms.md`. Caveat added to the memo.
+
+**Scored:** nothing due (open=35, resolved=1, overdue=0).
+
+**Register:** no confidence changes. No new macro data since cycle 10.
+
+**Critique of P-005 v2 (0.85):** no new evidence. The interim draft extending Utah 13-72 to 2037 still points the same way. Keep it.
+
+**No brief.**
+
+**Product note for the owner:** the licence badge in TradeDeck PR #105 shows the licensee name as DOPL lists it. That name comes from an admin's manual lookup, not from a bought list, so the list terms do not apply to it. If TradeDeck later buys the list, ask DOPL before showing data from it.
+
+**Next cycle checks first:**
+- Census C30 November data (around Jan 2).
+- P-010 H.8 (2027-01-10).
+- JOLTS November (U-09).
+- FOMC Dec 16 decision, as context for P-002.

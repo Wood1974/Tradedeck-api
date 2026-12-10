@@ -1,6 +1,6 @@
 # Calibration table
 
-Generated 2026-12-09 by `score.py` from `predictions_ledger.csv`. Do not edit by hand.
+Generated 2026-12-10 by `score.py` from `predictions_ledger.csv`. Do not edit by hand.
 
 Open predictions: 35. Resolved: 1. Open past their resolution date (score these next): 0.
 
