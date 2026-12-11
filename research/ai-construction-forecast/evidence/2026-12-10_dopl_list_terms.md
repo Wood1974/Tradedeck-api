@@ -1,0 +1,10 @@
+# Evidence — 2026-12-10 (cycle 12): terms on DOPL licensee lists
+
+| Finding | Source | Date | Type |
+|---|---|---|---|
+| Licensee-list prices confirmed independently of the Data Request page: "DOPL Licensed Profession Data Request First 200 Records $5.00; Each Additional $.03; Full List $.01" | Utah Legislature, Appropriations Subcommittee fee recommendation (le.utah.gov/interim/2025/pdf/00001635.pdf) | 2025 interim | IND |
+| R156-1-106 (as amended in the proposed rule published 2024-03-15): a person requesting a licensee list "pursuant to Section 58-1-106" applies on a DOPL form and agrees to (ii) use it only for authorized purposes, (iii) **not disclose or disseminate it to anyone who is not the requester's agent or employee**, (iv) no advertising or solicitation except as allowed, (v) send licensees only Division-approved communications, and, if DOPL says so, stop and destroy the data within 15 days | Utah State Bulletin 2024-03-15, Vol. 2024 No. 6, R156-1-106 | 2024-03-15 | IND |
+| The rule text is about lists requested under 58-1-106, whose subsection (2) covers lists that include home addresses and phone numbers. Whether these terms also bind the plain public Data Request list (name, licence number, status, dates, discipline only) is **not clear** from the text | same; Data Request example page (cycle 11) | read 2026-12-10 | IND (my reading) |
+| DOPL's active-licensee count page loads its numbers by script; the contractor count was not readable, so the total list cost is still unknown | commerce.utah.gov/dopl/licensee-count/ | read 2026-12-10 | IND |
+
+**Effect on the cycle 11 addendum:** if the non-disclosure term applies, TradeDeck could use the list to *check* numbers internally, but showing DOPL's data to homeowners could count as dissemination. The badge would then have to rest on TradeDeck's own check result, as PR #105 does with manual checks, not on republished DOPL fields. Ask dopllist@utah.gov which terms apply to the public list before buying. The adoption status of the 2024 amendment (proposed vs effective) was not verified.

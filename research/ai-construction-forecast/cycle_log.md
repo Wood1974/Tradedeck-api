@@ -147,3 +147,101 @@ Append-only. One entry per run.
 **Ledger:** no change. U-46 updated (conf 0.35 → 0.5).
 
 **Next cycle checks first:** designated agent fee schedule (U-46); DOPL licence lookup terms; JOLTS Oct (U-09); P-010 H.8 (2027-01-10).
+
+## Cycle 10 — 2026-12-08 (scheduled; PR #48 merged, branch restarted from main)
+
+**Checked:**
+- JOLTS for October, released Dec 1. Construction openings were 259k, down 51k from September but up 63k on the year. Layoffs were 180k, up 33k, and the separations rate was 4.7%.
+- The State Construction Registry fee page shows its table only after a Utah.gov login.
+
+Evidence: `evidence/2026-12-08b_jolts_oct_scr_fees.md`.
+
+**Scored:** nothing due (open=35, resolved=1, overdue=0).
+
+**Register:**
+- U-09 confidence 0.65 → 0.6. Rising layoffs mean demand is softening on top of supply limits.
+- U-46 next step: the fee table needs a logged-in account, which is an owner step, or a question to the designated agent.
+
+**Critique of the strongest call, P-003 (2026 a down year, 0.88):**
+- Jan–Oct is -2.8% YoY. To flip, Nov–Dec would need roughly +14% YoY on combined spending.
+- October "rebounded above forecasts" (Haver), but by about 1%.
+- The real risk is the annual revision in the July 2027 release. The resolution source is the release with December data, so that revision does not affect this resolution.
+- Keep at 0.88.
+
+**No brief:** nothing material changed.
+
+**Next cycle checks first:**
+- DOPL licence lookup terms of use (carried forward).
+- Census C30 November data, due about Jan 2.
+- P-010 H.8 (2027-01-10).
+- JOLTS November (U-09).
+
+## Cycle 11 — 2026-12-09 (scheduled)
+
+**Checked:** the DOPL licence lookup's terms and data access, carried over from cycle 10.
+- The lookup is protected by reCAPTCHA and falls under Utah.gov's general terms.
+- DOPL sells an official licensee list through Utah.gov Data Request. It includes contractor classifications, status, expiry date and discipline. It costs $0.01 per record for the full list, or $5 minimum for a search.
+
+Evidence: `evidence/2026-12-09_dopl_licence_data.md`. Addendum added to `memos/2026-12-08_utah_lien_draw_check.md`.
+
+**Scored:** nothing due (open=35, resolved=1, overdue=0).
+
+**Register:** no confidence changes. This finding is about the TradeDeck product, not the forecast.
+
+**Critique of P-002 (bank C&D noncurrent rate keeps rising, 0.70):**
+- It rests on 0.92% in Q4 2025 rising to 1.02% in Q3 2026, plus tightening standards.
+- Risks:
+  - Q4 charge-offs can bring the noncurrent rate down, because banks write loans off rather than carry them.
+  - Easing in Fed funds during 2026 lowers carry costs.
+- Keep 0.70. Recheck the threshold logic at the Feb 2027 QBP re-forecast: noncurrent below 1.00% resolves no.
+
+**No brief:** nothing material for the forecast.
+
+**Next cycle checks first:**
+- Census C30 November data (around Jan 2).
+- P-010 H.8 (2027-01-10).
+- JOLTS November (U-09).
+- DOPL list refresh frequency, via the Data Request page or a public FAQ.
+
+## Cycle 12 — 2026-12-10 (scheduled)
+
+**Checked:** DOPL list terms and price, from a second source.
+- The Legislature's fee schedule confirms the prices: $5 for the first 200 records, $0.03 each after that, $0.01 per record for the full list.
+- The licensee-list rule R156-1-106 (2024 amendment) says requesters must not disclose or disseminate the data. It is unclear whether this covers the plain public list.
+- The contractor record count could not be read.
+
+Evidence: `evidence/2026-12-10_dopl_list_terms.md`. Caveat added to the memo.
+
+**Scored:** nothing due (open=35, resolved=1, overdue=0).
+
+**Register:** no confidence changes. No new macro data since cycle 10.
+
+**Critique of P-005 v2 (0.85):** no new evidence. The interim draft extending Utah 13-72 to 2037 still points the same way. Keep it.
+
+**No brief.**
+
+**Product note for the owner:** the licence badge in TradeDeck PR #105 shows the licensee name as DOPL lists it. That name comes from an admin's manual lookup, not from a bought list, so the list terms do not apply to it. If TradeDeck later buys the list, ask DOPL before showing data from it.
+
+**Next cycle checks first:**
+- Census C30 November data (around Jan 2).
+- P-010 H.8 (2027-01-10).
+- JOLTS November (U-09).
+- FOMC Dec 16 decision, as context for P-002.
+
+## Cycle 13 — 2026-12-11
+
+**Scored:** nothing due (open=35, resolved=1, overdue=0).
+
+**New data:** H.8 C&D (commercial banks, SA) reached $466.8B on Dec 2, +2.2% since Sep 30 (evidence/2026-12-11_h8_cd_dec2.md). U-03 evidence updated; confidence unchanged at 0.7.
+
+**Critique of P-007 v2 (0.75), the strongest open lending call:** the case got stronger. A miss now needs a December fall of more than 2%, about 3.5 times last quarter's quarter-end dip. The real risk is basis risk: H.8 covers commercial banks, the QBP covers all insured institutions. Raised to **v3 at 0.82**, not higher, for that reason.
+
+**No brief:** this is the same direction with a wider margin, not a material change.
+
+**Method note:** the Fed's `h8/current` page came back as a 2015 copy through the proxy. Use FRED for H.8.
+
+**Next cycle checks first:**
+- FOMC Dec 16 decision (context for P-002).
+- H.8 weekly through year-end (P-007, P-010).
+- JOLTS November (U-09).
+- Census C30 November (~Jan 2).
