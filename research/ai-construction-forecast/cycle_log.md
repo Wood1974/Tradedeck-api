@@ -227,3 +227,21 @@ Evidence: `evidence/2026-12-10_dopl_list_terms.md`. Caveat added to the memo.
 - P-010 H.8 (2027-01-10).
 - JOLTS November (U-09).
 - FOMC Dec 16 decision, as context for P-002.
+
+## Cycle 13 — 2026-12-11
+
+**Scored:** nothing due (open=35, resolved=1, overdue=0).
+
+**New data:** H.8 C&D (commercial banks, SA) reached $466.8B on Dec 2, +2.2% since Sep 30 (evidence/2026-12-11_h8_cd_dec2.md). U-03 evidence updated; confidence unchanged at 0.7.
+
+**Critique of P-007 v2 (0.75), the strongest open lending call:** the case got stronger. A miss now needs a December fall of more than 2%, about 3.5 times last quarter's quarter-end dip. The real risk is basis risk: H.8 covers commercial banks, the QBP covers all insured institutions. Raised to **v3 at 0.82**, not higher, for that reason.
+
+**No brief:** this is the same direction with a wider margin, not a material change.
+
+**Method note:** the Fed's `h8/current` page came back as a 2015 copy through the proxy. Use FRED for H.8.
+
+**Next cycle checks first:**
+- FOMC Dec 16 decision (context for P-002).
+- H.8 weekly through year-end (P-007, P-010).
+- JOLTS November (U-09).
+- Census C30 November (~Jan 2).
