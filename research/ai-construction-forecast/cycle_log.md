@@ -245,3 +245,19 @@ Evidence: `evidence/2026-12-10_dopl_list_terms.md`. Caveat added to the memo.
 - H.8 weekly through year-end (P-007, P-010).
 - JOLTS November (U-09).
 - Census C30 November (~Jan 2).
+
+## Cycle 14 — 2026-12-12 (Saturday, lean)
+
+**Scored:** nothing due (open=35, resolved=1, overdue=0).
+
+**New data:** none. The latest H.8 point is still Dec 2 ($466.8B); the next release is Dec 18. No register changes.
+
+**Critique of P-006 (0.65, Jan 2027 SLOOS shows net tightening of construction and land development standards):** there is a tension. Balances (+2.2% since Sep 30) and unused commitments (+12.1% YoY) are rising, which fits easing at the margin, not tightening. But rising balances can come from drawing on old commitments while standards for new loans stay tight (U-03). Keep 0.65. Recheck after the Dec 16 FOMC decision and the year-end H.8 figures. If the January SLOOS shows net easing, that would mean the balance growth was a sign of easing, and it would argue for lowering the bank-retreat assumptions behind P-201.
+
+**No brief.**
+
+**Next cycle checks first:**
+- FOMC Dec 16 decision (P-002 context).
+- H.8 Dec 18 release (P-007, P-010).
+- JOLTS November (U-09).
+- Census C30 November (~Jan 2).
