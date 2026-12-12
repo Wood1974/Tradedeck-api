@@ -21,6 +21,7 @@ from auth import (
 )
 from config import escrow_enabled, get_env, jobs_page_size, max_image_bytes
 import draw_export_verify
+import gps_validator
 from checkr_api import checkr_bp
 from escrow import EscrowError, create_escrow_payment, mark_escrow_held, refund_escrow, release_escrow
 
@@ -367,12 +368,51 @@ def upload_photo(draw_id):
         bucket.upload(export_path, draw_export_verify.dumps(pkg), {"content-type":"application/json","upsert":"false"})
         bucket.upload(photo_path, accepted.photo_bytes, {"content-type":"image/jpeg","upsert":"false"})
         summary = draw_export_verify.summary(accepted)
+
+        # Phase 3: Prepare GPS data for storage
+        gps_data = {
+            "shield_record_version": accepted.record_version,
+            "latitude_microdegrees": accepted.latitude_microdegrees,
+            "longitude_microdegrees": accepted.longitude_microdegrees,
+            "accuracy_meters": accepted.accuracy_meters,
+        }
+
+        # Insert photo record with GPS coordinates
         photo_result = supabase_admin.table("draw_photos").insert({"draw_id":draw_id,"uploaded_by":g.user_id,"storage_path":photo_path,
             "shield_export_path":export_path,"shield_record_hash":accepted.record_hash,"shield_photo_sha256":accepted.photo_sha256,
-            "shield_summary":summary}).execute()
+            "shield_summary":summary,"shield_record_version":gps_data["shield_record_version"],
+            "latitude_microdegrees":gps_data["latitude_microdegrees"],"longitude_microdegrees":gps_data["longitude_microdegrees"],
+            "accuracy_meters":gps_data["accuracy_meters"]}).execute()
+
+        photo_id = photo_result.data[0]["id"]
+
+        # Phase 3: Log GPS access to custody chain
+        if accepted.latitude_microdegrees is not None:
+            supabase_admin.table("draw_photo_custody_log").insert({
+                "draw_photo_id": photo_id,
+                "draw_id": draw_id,
+                "event_type": "gps_verified",
+                "actor_id": g.user_id,
+                "actor_role": "payee",
+                "latitude_microdegrees": accepted.latitude_microdegrees,
+                "longitude_microdegrees": accepted.longitude_microdegrees,
+                "accuracy_meters": accepted.accuracy_meters,
+                "gps_valid": True,
+                "validation_detail": gps_validator.format_coordinates(
+                    accepted.latitude_microdegrees, accepted.longitude_microdegrees, accepted.accuracy_meters
+                ),
+            }).execute()
+
         if g.draw.get("status") not in ("approved","released"):
             supabase_admin.table("draws").update({"status":"submitted","submitted_at":utc_now_iso()}).eq("id",draw_id).execute()
-        return jsonify({"success":True,"photo_id":photo_result.data[0]["id"],"storage_path":photo_path,"shield":summary})
+
+        return jsonify({"success":True,"photo_id":photo_id,"storage_path":photo_path,"shield":summary,
+            "gps":{"latitude_microdegrees":gps_data["latitude_microdegrees"],
+                   "longitude_microdegrees":gps_data["longitude_microdegrees"],
+                   "accuracy_meters":gps_data["accuracy_meters"],
+                   "formatted":gps_validator.format_coordinates(accepted.latitude_microdegrees,
+                                                                  accepted.longitude_microdegrees,
+                                                                  accepted.accuracy_meters)} if accepted.latitude_microdegrees else None})
     except draw_export_verify.ExportRejected as exc: return _error(str(exc), 400)
     except Exception:
         log.exception("Photo upload failed for draw %s", draw_id)
@@ -389,6 +429,13 @@ def get_photos(draw_id):
         rows = photos.data or []
         bucket = supabase_admin.storage.from_(DRAW_PHOTOS_BUCKET)
         for row in rows:
+            # Phase 3: Include formatted GPS display
+            if row.get("latitude_microdegrees") and row.get("longitude_microdegrees"):
+                row["gps_display"] = gps_validator.format_coordinates(
+                    row["latitude_microdegrees"],
+                    row["longitude_microdegrees"],
+                    row.get("accuracy_meters")
+                )
             if row.get("shield_export_path"):
                 try: row["export_package"] = json.loads(bucket.download(row["shield_export_path"]))
                 except Exception:
