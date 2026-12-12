@@ -252,7 +252,7 @@ Evidence: `evidence/2026-12-10_dopl_list_terms.md`. Caveat added to the memo.
 
 **New data:** none. The latest H.8 point is still Dec 2 ($466.8B); the next release is Dec 18. No register changes.
 
-**Critique of P-006 (0.65, Jan 2027 SLOOS shows net tightening of construction and land development standards):** there is a tension. Balances (+2.2% since Sep 30) and unused commitments (+12.1% YoY) are rising, which fits easing at the margin, not tightening. But rising balances can come from drawing on old commitments while standards for new loans stay tight (U-03). Keep 0.65. Recheck after the Dec 16 FOMC decision and the year-end H.8 figures. If the January SLOOS shows net easing, that would mean the balance growth was a sign of easing, and it would argue for lowering the bank-retreat assumptions behind P-201.
+**Critique of P-006 (0.65, Jan 2027 SLOOS shows net tightening of construction and land development standards):** there is a tension. Balances (+2.2% since Sep 30) and unused commitments (+12.1% YoY) are rising, which fits easing at the margin, not tightening. But rising balances can come from drawing on old commitments while standards for new loans stay tight (U-03). Keep 0.65. Recheck after the Dec 16 FOMC decision and the year-end H.8 figures. If the January SLOOS shows net easing, that would mean the balance growth was a sign of easing, and it would support P-201 v2 (0.55, banks still the core construction lender in 2031).
 
 **No brief.**
 
