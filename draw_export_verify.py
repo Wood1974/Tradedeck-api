@@ -16,8 +16,6 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import gps_validator
-
 SCHEMA = "tradedeck.shield.capture-export.v1"
 MAX_RECORDS = 200
 JPEG_MAGIC = b"\xff\xd8\xff"
@@ -49,12 +47,6 @@ class Accepted:
     document_sha256: str = ""
     document_type: str = ""
     checks: list = field(default_factory=list)
-    # GPS coordinates (Phase 3: Utah Code § 19-5-108.3 compliance)
-    record_version: int = 0  # Shield export record version
-    latitude_microdegrees: int = None  # None if not provided
-    longitude_microdegrees: int = None  # None if not provided
-    accuracy_meters: int = None  # None if not provided
-    location_simulated: bool = False  # Flag from Shield export
 
 
 def _flag_names(flags: int) -> list:
@@ -121,25 +113,6 @@ def accept(pkg) -> Accepted:
     else:
         raise ExportRejected("No media (photo or document) bytes found in the export.")
 
-    # Phase 3: Extract and validate GPS coordinates (Utah Code § 19-5-108.3)
-    record_version = int(rec.get("version", 1))
-    lat_microdegrees = rec.get("latitude_microdegrees")
-    lng_microdegrees = rec.get("longitude_microdegrees")
-    accuracy_meters = rec.get("accuracy_meters")
-    location_simulated = bool(rec.get("location_simulated", False))
-
-    # Validate coordinates if present
-    if lat_microdegrees is not None or lng_microdegrees is not None:
-        try:
-            gps_result = gps_validator.validate_coordinates(
-                lat_microdegrees, lng_microdegrees, accuracy_meters, location_simulated
-            )
-            lat_microdegrees = gps_result["latitude_microdegrees"]
-            lng_microdegrees = gps_result["longitude_microdegrees"]
-            accuracy_meters = gps_result["accuracy_meters"]
-        except gps_validator.GpsValidationError as e:
-            raise ExportRejected(e.message)
-
     return Accepted(
         record_hash=rec["record_hash"], photo_sha256=rec.get("photo_sha256", ""), photo_bytes=media_bytes,
         ticket_id=str(rec.get("ticket_id", "")), wall_time_ms=int(rec.get("wall_time_ms", 0)),
@@ -147,10 +120,7 @@ def accept(pkg) -> Accepted:
         key_id=str(chosen.get("key_id_sha256", "")), records_checked=len(records),
         photos_checked=photos_checked, documents_checked=documents_checked,
         media_type=media_type, document_sha256=rec.get("document_sha256", ""),
-        document_type=rec.get("document_type", ""), checks=checks,
-        record_version=record_version, latitude_microdegrees=lat_microdegrees,
-        longitude_microdegrees=lng_microdegrees, accuracy_meters=accuracy_meters,
-        location_simulated=location_simulated)
+        document_type=rec.get("document_type", ""), checks=checks)
 
 
 def summary(a: Accepted) -> dict:
@@ -166,11 +136,6 @@ def summary(a: Accepted) -> dict:
         result["media_type"] = a.media_type
         if a.document_type:
             result["document_type"] = a.document_type
-    # Phase 3: Include GPS info in summary (coordinates stored separately in columns)
-    if a.latitude_microdegrees is not None and a.longitude_microdegrees is not None:
-        result["record_version"] = a.record_version
-        result["gps_validated"] = True
-        result["accuracy_meters"] = a.accuracy_meters
     return result
 
 
