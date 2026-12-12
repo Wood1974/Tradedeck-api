@@ -288,15 +288,7 @@ class TestTamperingDetection:
 
         record = package["records"][0]
 
-        # Tamper with document type
-        original_type = record["document_type"]
         record["document_type"] = "invalid_type"
-
-        # Recompute record hash to match tampered data
-        msg = shield_verify.signing_message(record)
-        record["record_hash"] = hashlib.sha256(msg).hexdigest()
-
-        # Verifier should reject due to invalid document type
         with pytest.raises(shield_verify.Invalid):
             shield_verify.canonical(record)
 
@@ -308,15 +300,9 @@ class TestTamperingDetection:
 
         record = package["records"][0]
 
-        # Tamper with media_type
-        original_type = record["media_type"]
         record["media_type"] = "invalid_media_type"
-
-        # Recompute record hash to match tampered data
-        msg = shield_verify.signing_message(record)
-        record["record_hash"] = hashlib.sha256(msg).hexdigest()
-
-        # Verifier should reject due to invalid media_type
+        # An illegal media_type is rejected while reading the record, so there
+        # is no signed form to recompute.
         with pytest.raises(shield_verify.Invalid):
             shield_verify.canonical(record)
 
@@ -380,7 +366,7 @@ class TestBackwardCompatibility:
             "version": 2,
             "checkpoint_id": "legacy_cp",
             "photo_sha256": "a" * 64,
-            "reason": "Legacy photo.",
+            "reason": "Legacy photo record.",
             "photo_number": 1,
             "ticket_id": "job-mixed",
             "wall_time_ms": 1795205190000,
@@ -478,12 +464,6 @@ class TestDocumentFormats:
 
         record = package["records"][0]
         record["document_type"] = "invalid_format"
-
-        # Recompute hash
-        msg = shield_verify.signing_message(record)
-        record["record_hash"] = hashlib.sha256(msg).hexdigest()
-
-        # Should raise due to invalid format
         with pytest.raises(shield_verify.Invalid):
             shield_verify.canonical(record)
 

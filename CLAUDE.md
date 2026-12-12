@@ -97,6 +97,8 @@ job payment workflows.
   they were deleted was read off a stale branch. `/stripe/webhook` is
   ungated; every other Stripe, escrow and draw route is gated.
 - **Config/health**: `/`, `/health`, `/api/health`.
+- **Plan takeoff, walkaround, Skyline costing, estimates** (`plan_bid.py`). A quantity is stored only when the request already measured it (traced, imported, typed, a LiDAR length, or a manual entry). A missing quantity, unit, spec, or dimension is an open RFI with a blank quantity. `POST /jobs/<id>/walkaround/sync` keeps an offline draft and splits measured lines from open questions; voice text stays a question. Skyline Builders Supply (Ephraim, UT) codes such as `2610D` and `2410D` are priced only when the line unit matches the sheet. Estimate snapshots carry milestone draws computed from the snapshot total. `POST /jobs/<id>/estimates/<id>/shield-handoff` is idempotent and stores `shield_share_code`, `shield_handoff_url`, `locked_at`, and a short preview. It does not call Shield.
+- **No in-app location checker and no draw-photo custody log.** PR #56 added both. Milestone photo upload still accepts a Shield export that passes Shield's own checker, and it no longer writes a custody row or a coordinate check. The SQL note is `supabase/migrations/20261212190000_plan_takeoff_estimates.sql`. That file is not in the Shield apply-script list; the owner applies it.
 - **Gone, despite prior notes**: `/api/auth/register|login|me`,
   `/api/live-leads`, `/api/live-leads/refresh`, `/api/gc-leads`,
   `/api/gc-leads/refresh`, `/api/chat`. The `TRADE_KEYWORDS` / `UTAH_CITIES`

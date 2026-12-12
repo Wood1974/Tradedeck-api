@@ -38,12 +38,14 @@ def test_good_export_is_accepted_and_stored(env):
     assert row["shield_record_hash"] and row["shield_photo_sha256"] and row["storage_path"].endswith(".jpg")
     assert db.files[row["storage_path"]].startswith(b"\xff\xd8\xff")
     assert json.loads(db.files[row["shield_export_path"]])["schema"] == dev.SCHEMA
+    assert "gps" not in out and "gps_validated" not in out["shield"]
+    assert "draw_photo_custody_log" not in db.tables
 
 
 @pytest.mark.parametrize("name,words", [
     ("shield-export-tampered.shield.json", "record hash"),
     ("shield-export-tampered-photo.shield.json", "photo is the one that was signed"),
-    ("shield-export-no-photo.shield.json", "no photo"),
+    ("shield-export-no-photo.shield.json", "no media"),
     ("not-a-shield-export.json", "not a Shield export"),
 ])
 def test_bad_exports_are_refused(env, name, words):
