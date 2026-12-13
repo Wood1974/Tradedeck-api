@@ -261,3 +261,22 @@ Evidence: `evidence/2026-12-10_dopl_list_terms.md`. Caveat added to the memo.
 - H.8 Dec 18 release (P-007, P-010).
 - JOLTS November (U-09).
 - Census C30 November (~Jan 2).
+
+## Cycle 15 — 2026-12-13 (Sunday, lean)
+
+**Scored:** nothing due (open=35, resolved=1, overdue=0). No new macro data.
+
+**Critique of P-004 v2 (0.45: FAA Part 108 BVLOS final rule published by 2027-03-31):**
+- Sources checked 2026-12-13: Dronelife (2026-12-08) and AvWeb (MED); dronebundle status page (VEN).
+- All three agree the final rule is still under OIRA review (since 2026-07-10) and not published. The Federal Register API returned no JSON through the proxy, so that check was not made directly.
+- For: five months at OIRA is long, so the rule may be near release. Political pressure (AUVSI, the missed statutory deadline) favours action.
+- Against: every earlier target was missed, and Part 146 (the companion rule) may be tied to it.
+- Keep 0.45, a coin flip with a lean to further delay.
+
+**No brief.**
+
+**Next cycle checks first:**
+- FOMC Dec 16 decision (P-002 context).
+- H.8 Dec 18 release (P-007, P-010).
+- JOLTS November (U-09).
+- Census C30 November (~Jan 2).
