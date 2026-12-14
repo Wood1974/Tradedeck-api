@@ -280,3 +280,22 @@ Evidence: `evidence/2026-12-10_dopl_list_terms.md`. Caveat added to the memo.
 - H.8 Dec 18 release (P-007, P-010).
 - JOLTS November (U-09).
 - Census C30 November (~Jan 2).
+
+## Cycle 16 — 2026-12-14
+
+**Branch:** PR #55 merged 2026-12-14 07:52Z. The branch was restarted from origin/main with a fast-forward and no force.
+
+**Scored:** nothing due (open=35, resolved=1, overdue=0).
+
+**Critique of P-010 (0.70, last December weekly H.8 C&D above $463.8B), never critiqued before:**
+- The threshold is fixed, so the margin is only +0.65% even though the trend is strong. That makes P-010 more fragile than P-007.
+- December history: the last four Decembers moved between −0.1% and +1.3% from early to late December. The worst recent quarter-end week was −0.6% (evidence/2026-12-14_h8_december_seasonality.md).
+- Raised to **v2 at 0.85**. The remaining risk is a rare year-end dip together with a downward revision.
+
+**No brief.**
+
+**Next cycle checks first:**
+- FOMC Dec 16 decision (P-002 context).
+- H.8 Dec 18 release (P-007, P-010; the Dec 9 value).
+- JOLTS November (U-09).
+- Census C30 November (~Jan 2).
