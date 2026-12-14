@@ -307,3 +307,4 @@ New evidence file: evidence/2026-12-14_multifamily_2027.md. New predictions, all
 - P-014 (0.70): 2027 completions in buildings of 5+ units come in below 2026.
 - P-015 (0.75): CPI rent for Dec 2027 is between 2.0% and 3.2% year over year.
 - P-016 (0.75): the Census rental vacancy rate for Q4 2027 is at or above 7.0%.
+- Utah follow-up (free Census permits, evidence/2026-12-14_utah_permits_5plus.md): permits for 5+ unit buildings in the four Utah metros were −17% YTD (Provo −52%), against about +5% nationally. The owner declined buying a paid apartment report. No Utah prediction yet: permits alone are not enough, so wait for the Kem C. Gardner / CBRE free year-end reports.
