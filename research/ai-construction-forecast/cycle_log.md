@@ -299,3 +299,11 @@ Evidence: `evidence/2026-12-10_dopl_list_terms.md`. Caveat added to the memo.
 - H.8 Dec 18 release (P-007, P-010; the Dec 9 value).
 - JOLTS November (U-09).
 - Census C30 November (~Jan 2).
+
+## Owner question — 2026-12-14: 2027 multifamily
+
+New evidence file: evidence/2026-12-14_multifamily_2027.md. New predictions, all scoreable on Census or BLS data in early 2028:
+- P-013 (0.60): 2027 starts in buildings of 5+ units come in below 2026.
+- P-014 (0.70): 2027 completions in buildings of 5+ units come in below 2026.
+- P-015 (0.75): CPI rent for Dec 2027 is between 2.0% and 3.2% year over year.
+- P-016 (0.75): the Census rental vacancy rate for Q4 2027 is at or above 7.0%.
