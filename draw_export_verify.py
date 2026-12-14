@@ -42,6 +42,10 @@ class Accepted:
     key_id: str = ""
     records_checked: int = 0
     photos_checked: int = 0
+    documents_checked: int = 0
+    media_type: str = "photo"
+    document_sha256: str = ""
+    document_type: str = ""
     checks: list = field(default_factory=list)
 
 
@@ -62,6 +66,7 @@ def accept(pkg) -> Accepted:
     chosen = None
     checks = []
     photos_checked = 0
+    documents_checked = 0
     for n, item in enumerate(records, 1):
         rows = shield_verify.check_item(item if isinstance(item, dict) else {}, None)
         for name, state, detail in rows:
@@ -73,35 +78,65 @@ def accept(pkg) -> Accepted:
                 raise ExportRejected(f"Record {n}: the device signature could not be checked.")
             if name == "photo is the one that was signed" and state == "pass":
                 photos_checked += 1
+            if name == "document is the one that was signed" and state == "pass":
+                documents_checked += 1
         record = item["record"]
         if previous is not None and record.get("prev_hash") != previous:
             raise ExportRejected(f"Record {n} does not link to the record before it.")
         previous = record.get("record_hash")
         if chosen is None and isinstance(item.get("photo_b64"), str):
             chosen = item
+        if chosen is None and isinstance(item.get("document_b64"), str):
+            chosen = item
 
-    if chosen is None or photos_checked == 0:
-        raise ExportRejected("The Shield export carries no photo to check. Export the photo again from the Shield app.")
-    try:
-        photo = base64.b64decode(chosen["photo_b64"], validate=True)
-    except (binascii.Error, ValueError):
-        raise ExportRejected("The photo in the Shield export is not valid base64.")
-    if not photo.startswith(JPEG_MAGIC):
-        raise ExportRejected("The photo in the Shield export is not a JPEG.")
+    if chosen is None or (photos_checked == 0 and documents_checked == 0):
+        raise ExportRejected("The Shield export carries no media (photo or document) to check. Export again from the Shield app.")
+    # Determine media type and extract bytes
+    media_type = "photo"
+    media_bytes = None
     rec = chosen["record"]
+
+    if isinstance(chosen.get("photo_b64"), str):
+        try:
+            media_bytes = base64.b64decode(chosen["photo_b64"], validate=True)
+        except (binascii.Error, ValueError):
+            raise ExportRejected("The photo in the Shield export is not valid base64.")
+        if not media_bytes.startswith(JPEG_MAGIC):
+            raise ExportRejected("The photo in the Shield export is not a JPEG.")
+        media_type = rec.get("media_type", "photo")
+    elif isinstance(chosen.get("document_b64"), str):
+        try:
+            media_bytes = base64.b64decode(chosen["document_b64"], validate=True)
+        except (binascii.Error, ValueError):
+            raise ExportRejected("The document in the Shield export is not valid base64.")
+        media_type = rec.get("media_type", "document")
+    else:
+        raise ExportRejected("No media (photo or document) bytes found in the export.")
+
     return Accepted(
-        record_hash=rec["record_hash"], photo_sha256=rec["photo_sha256"], photo_bytes=photo, ticket_id=str(rec.get("ticket_id", "")),
-        wall_time_ms=int(rec.get("wall_time_ms", 0)), flags=_flag_names(int(rec.get("flags", 0))),
-        key_id=str(chosen.get("key_id_sha256", "")), records_checked=len(records), photos_checked=photos_checked, checks=checks)
+        record_hash=rec["record_hash"], photo_sha256=rec.get("photo_sha256", ""), photo_bytes=media_bytes,
+        ticket_id=str(rec.get("ticket_id", "")), wall_time_ms=int(rec.get("wall_time_ms", 0)),
+        flags=_flag_names(int(rec.get("flags", 0))),
+        key_id=str(chosen.get("key_id_sha256", "")), records_checked=len(records),
+        photos_checked=photos_checked, documents_checked=documents_checked,
+        media_type=media_type, document_sha256=rec.get("document_sha256", ""),
+        document_type=rec.get("document_type", ""), checks=checks)
 
 
 def summary(a: Accepted) -> dict:
     """What is stored beside the package. Facts the check produced, nothing the submitter claims."""
-    return {
+    result = {
         "schema": SCHEMA, "result": "INTACT", "records_checked": a.records_checked, "photos_checked": a.photos_checked,
         "ticket_id": a.ticket_id, "wall_time_ms": a.wall_time_ms, "flags": a.flags, "key_id_sha256": a.key_id,
         "not_checked": ["apple_device_check", "scene_is_true", "who_holds_the_key"],
     }
+    # Add document info if documents were checked
+    if a.documents_checked > 0:
+        result["documents_checked"] = a.documents_checked
+        result["media_type"] = a.media_type
+        if a.document_type:
+            result["document_type"] = a.document_type
+    return result
 
 
 def dumps(pkg) -> bytes:
