@@ -10,3 +10,4 @@ shield/.env
 shield/__pycache__/
 shield/tests/__pycache__/
 shield/.pytest_cache/
+.env.staging
