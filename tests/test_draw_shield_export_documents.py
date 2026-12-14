@@ -54,9 +54,14 @@ def create_document_record(version=3, media_type="document", doc_type="pdf"):
         "prev_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     }
 
-    # Compute record hash
+    # Hash only a record the checker accepts. An intentionally illegal record
+    # (document fields on a photo, for example) is returned unsigned so the
+    # test can assert the checker rejects it.
     import shield_verify
-    msg = shield_verify.signing_message(record)
+    try:
+        msg = shield_verify.signing_message(record)
+    except shield_verify.Invalid:
+        return record, doc_content, doc_sha256
     record["record_hash"] = hashlib.sha256(msg).hexdigest()
 
     return record, doc_content, doc_sha256
@@ -145,16 +150,23 @@ def test_document_type_valid_values():
 
 
 def test_media_type_valid_values():
-    """Test that valid media types are accepted."""
-    valid_types = ["photo", "video", "document"]
+    """Each media type is accepted when it carries that type's own fields."""
+    import hashlib
+    import shield_verify
 
-    for media_type in valid_types:
-        record, _, _ = create_document_record(media_type=media_type)
-        import shield_verify
-        try:
-            shield_verify.canonical(record)
-        except shield_verify.Invalid as e:
-            pytest.fail(f"Valid media_type '{media_type}' failed: {e}")
+    document, _, _ = create_document_record(media_type="document")
+    shield_verify.canonical(document)
+
+    photo, _, _ = create_document_record(media_type="document")
+    photo.pop("document_sha256")
+    photo.pop("document_type")
+    photo["media_type"] = "photo"
+    shield_verify.canonical(photo)
+
+    video = dict(photo)
+    video["media_type"] = "video"
+    video["video_sha256"] = hashlib.sha256(b"video").hexdigest()
+    shield_verify.canonical(video)
 
 
 def test_document_fields_only_with_document_media_type():

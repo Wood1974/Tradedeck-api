@@ -23,6 +23,7 @@ from config import escrow_enabled, get_env, max_image_bytes
 import draw_export_verify
 from checkr_api import checkr_bp
 from invites_api import invites_bp
+from plan_bid import plan_bp
 from takeoff_api import takeoff_bp
 from escrow import EscrowError, create_escrow_payment, mark_escrow_held, refund_escrow, release_escrow
 
@@ -36,6 +37,7 @@ CORS(app, origins=config.allowed_origins(), supports_credentials=True,
 app.register_blueprint(checkr_bp)
 app.register_blueprint(takeoff_bp)
 app.register_blueprint(invites_bp)
+app.register_blueprint(plan_bp)
 
 stripe.api_key           = os.environ["STRIPE_SECRET_KEY"]
 STRIPE_WEBHOOK_SECRET     = os.environ["STRIPE_WEBHOOK_SECRET"]
@@ -297,9 +299,10 @@ def upload_photo(draw_id):
         photo_result = supabase_admin.table("draw_photos").insert({"draw_id":draw_id,"uploaded_by":g.user_id,"storage_path":photo_path,
             "shield_export_path":export_path,"shield_record_hash":accepted.record_hash,"shield_photo_sha256":accepted.photo_sha256,
             "shield_summary":summary}).execute()
+        photo_id = photo_result.data[0]["id"]
         if g.draw.get("status") not in ("approved","released"):
             supabase_admin.table("draws").update({"status":"submitted","submitted_at":utc_now_iso()}).eq("id",draw_id).execute()
-        return jsonify({"success":True,"photo_id":photo_result.data[0]["id"],"storage_path":photo_path,"shield":summary})
+        return jsonify({"success":True,"photo_id":photo_id,"storage_path":photo_path,"shield":summary})
     except draw_export_verify.ExportRejected as exc: return _error(str(exc), 400)
     except Exception:
         log.exception("Photo upload failed for draw %s", draw_id)
