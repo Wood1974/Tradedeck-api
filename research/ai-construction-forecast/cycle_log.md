@@ -308,3 +308,21 @@ New evidence file: evidence/2026-12-14_multifamily_2027.md. New predictions, all
 - P-015 (0.75): CPI rent for Dec 2027 is between 2.0% and 3.2% year over year.
 - P-016 (0.75): the Census rental vacancy rate for Q4 2027 is at or above 7.0%.
 - Utah follow-up (free Census permits, evidence/2026-12-14_utah_permits_5plus.md): permits for 5+ unit buildings in the four Utah metros were −17% YTD (Provo −52%), against about +5% nationally. The owner declined buying a paid apartment report. No Utah prediction yet: permits alone are not enough, so wait for the Kem C. Gardner / CBRE free year-end reports.
+
+## Cycle 17 — 2026-12-15 (lean)
+
+**Scored:** nothing due (open=39, resolved=1, overdue=0). **New data:** none. HOUST5F still ends at Oct, H.8 at Dec 2, JOLTS at Oct.
+
+**Critique of P-016 (0.75, Census rental vacancy Q4 2027 ≥ 7.0%):**
+- Source: Census HVS via FRED RRVRUSQ156N, 2015–2026, read 2026-12-15. IND.
+- The series is noisy: the quarterly change has a standard deviation of 0.32 pp. So the 7.6% in Q3 2026 may be partly noise, and the underlying level is nearer 7.3–7.4%.
+- Five-quarter drops of 0.4 pp or more happened in 6 of 42 windows since 2015, about 14%, mostly in 2020–21.
+- With the 2027 supply trough on top, the risk of falling below 7.0% is roughly 20–25%. Keep 0.75. Revisit after the Q4 2026 HVS (early Feb 2027).
+
+**No brief.**
+
+**Next cycle checks first:**
+- FOMC Dec 16 decision (P-002 context).
+- Census November starts and permits (~Dec 17; P-013, P-014).
+- H.8 Dec 18 (P-007, P-010).
+- JOLTS November (U-09).
