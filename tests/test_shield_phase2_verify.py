@@ -34,8 +34,8 @@ class TestECDSASignatureVerification:
             "timestamp": "2027-01-01T00:00:00Z",
         }
 
-        with patch('shield_phase2_verify.HAS_ECDSA', True):
-            with patch('shield_phase2_verify.verify_ecdsa_signature') as mock_verify:
+        
+        with patch('shield_phase2_verify.verify_ecdsa_signature') as mock_verify:
                 mock_verify.return_value = (True, None, "ecdsa_verified")
 
                 result = verify_seal_phase2(sealed_record, public_key="fake-pubkey")
@@ -54,8 +54,8 @@ class TestECDSASignatureVerification:
             "photo_id": "test-photo",
         }
 
-        with patch('shield_phase2_verify.HAS_ECDSA', True):
-            with patch('shield_phase2_verify.verify_ecdsa_signature') as mock_verify:
+        
+        with patch('shield_phase2_verify.verify_ecdsa_signature') as mock_verify:
                 mock_verify.return_value = (False, "Signature verification failed", None)
 
                 result = verify_seal_phase2(sealed_record, public_key="fake-pubkey")
@@ -115,8 +115,8 @@ class TestECDSASignatureVerification:
             # No "signature" field
         }
 
-        with patch('shield_phase2_verify.HAS_ECDSA', True):
-            with patch('shield_phase2_verify.verify_ecdsa_signature') as mock_verify:
+        
+        with patch('shield_phase2_verify.verify_ecdsa_signature') as mock_verify:
                 mock_verify.return_value = (False, "Signature missing from record", None)
 
                 result = verify_seal_phase2(sealed_record, public_key="fake-pubkey")
@@ -249,8 +249,8 @@ class TestVerificationPhaseTracking:
             "signature": "abcd1234",
         }
 
-        with patch('shield_phase2_verify.HAS_ECDSA', True):
-            with patch('shield_phase2_verify.verify_ecdsa_signature') as mock_verify:
+        
+        with patch('shield_phase2_verify.verify_ecdsa_signature') as mock_verify:
                 mock_verify.return_value = (True, None, "ecdsa_verified")
 
                 result = verify_seal_phase2(sealed_record, public_key="fake-pubkey")

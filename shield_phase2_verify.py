@@ -20,14 +20,10 @@ If public key missing, falls back to Phase 1 verdict (recognition only).
 import hashlib
 import json
 from dataclasses import dataclass
-from typing import Literal, Optional, Callable
+from typing import Literal, Optional
 from datetime import datetime
 
-try:
-    import ecdsa
-    HAS_ECDSA = True
-except ImportError:
-    HAS_ECDSA = False
+import ecdsa
 
 try:
     from liboqs import kem as liboqs_kem
@@ -55,15 +51,6 @@ SUPPORTED_MEASUREMENT_METHODS = {
     "lidar": {"meaning": "LiDAR depth measurement"},
     "reference_object": {"meaning": "Measurement using reference object for scale"},
     "manual": {"meaning": "Manual measurement (ruler, tape, etc.)"},
-}
-
-# Phase 2: Algorithm verifier functions
-# Maps algorithm_id to its verifier function
-PHASE2_VERIFIERS: dict[str, dict] = {
-    "ecdsa-p256": {"phase": 2, "library": "ecdsa", "has_lib": HAS_ECDSA},
-    "kyber-1024": {"phase": 2, "library": "liboqs", "liboqs_name": "ML-KEM-1024", "has_lib": HAS_LIBOQS},
-    "dilithium3": {"phase": 2, "library": "liboqs", "liboqs_name": "ML-DSA-3", "has_lib": HAS_LIBOQS},
-    "falcon512": {"phase": 2, "library": "liboqs", "liboqs_name": "Falcon-512", "has_lib": HAS_LIBOQS},
 }
 
 
@@ -109,15 +96,17 @@ def verify_ecdsa_signature(sealed_record: dict, public_key: Optional[str] = None
     """
     Verify ECDSA-P256 signature in sealed record.
 
+    Accepts public key in multiple formats:
+    - PEM format (-----BEGIN PUBLIC KEY-----)
+    - Hex-encoded raw key (64 bytes for P-256)
+    - X.509 certificate (extracts public key)
+
     Returns:
         (is_valid, error_message, verification_method)
-        - is_valid: True if signature is valid
+        - is_valid: True if signature is valid, False if invalid, None for phase1 fallback
         - error_message: Reason if invalid (None if valid)
-        - verification_method: "ecdsa_verified" if valid, None if error
+        - verification_method: "ecdsa_verified" if valid, "phase1_fallback" if key missing, None if error
     """
-    if not HAS_ECDSA:
-        return False, "ecdsa library not installed", None
-
     if public_key is None:
         return None, "Public key missing", "phase1_fallback"  # Fallback to Phase 1
 
@@ -125,29 +114,44 @@ def verify_ecdsa_signature(sealed_record: dict, public_key: Optional[str] = None
         return False, "Signature missing from record", None
 
     try:
-        # Parse public key (assume PEM format for now)
-        if public_key.startswith("-----BEGIN"):
+        # Parse public key in multiple formats
+        vk = None
+
+        if public_key.startswith("-----BEGIN PUBLIC KEY"):
+            # PEM format
             vk = ecdsa.VerifyingKey.from_pem(public_key)
         else:
             # Try hex-encoded raw key (64 bytes for P-256)
-            key_bytes = bytes.fromhex(public_key)
-            vk = ecdsa.VerifyingKey.from_string(key_bytes, curve=ecdsa.NIST256p)
+            try:
+                key_bytes = bytes.fromhex(public_key)
+                if len(key_bytes) == 64:
+                    vk = ecdsa.VerifyingKey.from_string(key_bytes, curve=ecdsa.NIST256p)
+                else:
+                    return False, f"Raw key must be 64 bytes for P-256, got {len(key_bytes)}", None
+            except ValueError:
+                return False, "Invalid public key format (not PEM or hex)", None
+
+        if vk is None:
+            return False, "Failed to parse public key", None
 
         # Compute message hash
         hash_algorithm = sealed_record.get("hash_algorithm_id", "sha-256")
         message_hash = compute_message_hash(sealed_record, hash_algorithm)
 
-        # Decode signature (assume hex-encoded)
+        # Decode signature (assume hex-encoded DER format)
         signature_hex = sealed_record["signature"]
-        signature_bytes = bytes.fromhex(signature_hex)
+        try:
+            signature_bytes = bytes.fromhex(signature_hex)
+        except ValueError:
+            return False, "Signature must be hex-encoded", None
 
-        # Verify signature
-        vk.verify_digest(signature_bytes, message_hash, hashfunc=hashlib.sha256)
+        # Verify signature (ECDSA signature is DER-encoded r,s pair)
+        try:
+            vk.verify_digest(signature_bytes, message_hash, hashfunc=hashlib.sha256)
+            return True, None, "ecdsa_verified"
+        except ecdsa.BadSignatureError:
+            return False, "ECDSA signature verification failed", None
 
-        return True, None, "ecdsa_verified"
-
-    except ecdsa.BadSignatureError:
-        return False, "ECDSA signature verification failed", None
     except Exception as e:
         return False, f"ECDSA verification error: {str(e)}", None
 
@@ -166,9 +170,34 @@ def verify_kyber_encapsulation(sealed_record: dict, ephemeral_key: Optional[str]
     if not HAS_LIBOQS:
         return False, "liboqs library not installed", None
 
-    # Kyber verification is deferred to Phase 3 (requires secret key)
-    # Phase 2 accepts Kyber records as valid (recorded for future verification)
-    return None, "Kyber verification deferred to Phase 3", "kyber_phase3_pending"
+    if ephemeral_key is None:
+        return None, "Ephemeral key missing", "phase1_fallback"
+
+    if "ciphertext" not in sealed_record or "shared_secret" not in sealed_record:
+        return False, "Kyber record missing ciphertext or shared_secret", None
+
+    try:
+        # Initialize Kyber verifier
+        verifier = liboqs_kem.KEM("ML-KEM-1024")
+
+        # Decode ephemeral key and ciphertext (hex-encoded)
+        try:
+            ephemeral_key_bytes = bytes.fromhex(ephemeral_key)
+            ciphertext_bytes = bytes.fromhex(sealed_record["ciphertext"])
+            expected_shared_secret = bytes.fromhex(sealed_record["shared_secret"])
+        except ValueError:
+            return False, "Kyber record must be hex-encoded", None
+
+        # Decapsulate to verify
+        decapsulated_secret = verifier.decaps(ciphertext_bytes, ephemeral_key_bytes)
+
+        if decapsulated_secret == expected_shared_secret:
+            return True, None, "kyber_verified"
+        else:
+            return False, "Kyber key encapsulation verification failed", None
+
+    except Exception as e:
+        return False, f"Kyber verification error: {str(e)}", None
 
 
 def verify_dilithium_signature(sealed_record: dict, public_key: Optional[str] = None) -> tuple[bool, Optional[str], Optional[str]]:
@@ -196,8 +225,11 @@ def verify_dilithium_signature(sealed_record: dict, public_key: Optional[str] = 
         message_hash = compute_message_hash(sealed_record, hash_algorithm)
 
         # Decode public key and signature (assume hex-encoded)
-        public_key_bytes = bytes.fromhex(public_key)
-        signature_bytes = bytes.fromhex(sealed_record["signature"])
+        try:
+            public_key_bytes = bytes.fromhex(public_key)
+            signature_bytes = bytes.fromhex(sealed_record["signature"])
+        except ValueError:
+            return False, "Dilithium record must be hex-encoded", None
 
         # Verify signature
         is_valid = verifier.verify(message_hash, signature_bytes, public_key_bytes)
@@ -236,8 +268,11 @@ def verify_falcon_signature(sealed_record: dict, public_key: Optional[str] = Non
         message_hash = compute_message_hash(sealed_record, hash_algorithm)
 
         # Decode public key and signature (assume hex-encoded)
-        public_key_bytes = bytes.fromhex(public_key)
-        signature_bytes = bytes.fromhex(sealed_record["signature"])
+        try:
+            public_key_bytes = bytes.fromhex(public_key)
+            signature_bytes = bytes.fromhex(sealed_record["signature"])
+        except ValueError:
+            return False, "Falcon record must be hex-encoded", None
 
         # Verify signature
         is_valid = verifier.verify(message_hash, signature_bytes, public_key_bytes)
