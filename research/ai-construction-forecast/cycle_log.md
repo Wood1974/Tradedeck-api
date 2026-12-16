@@ -326,3 +326,22 @@ New evidence file: evidence/2026-12-14_multifamily_2027.md. New predictions, all
 - Census November starts and permits (~Dec 17; P-013, P-014).
 - H.8 Dec 18 (P-007, P-010).
 - JOLTS November (U-09).
+
+## Cycle 18 — 2026-12-16
+
+**Scored:** nothing due.
+
+**Material finding:** the Fed hiked to 4.00% on Sep 17 and to 4.25% on Dec 10 (evidence/2026-12-16_fed_hikes.md, three sources). Neither hike had been recorded. Cycles 12–17 checked an "FOMC Dec 16" date that was wrong. The root-cause fix is in the standing checks below: the Fed policy rate is now checked every cycle.
+- P-006 v2 0.72.
+- P-013 v2 0.65.
+- Brief written: briefs/brief_2026-12-16.md.
+
+**Critique of P-002 (0.70, Q4 2026 C&D noncurrent ≥ 1.00%):** the hikes affect only two weeks of Q4, so there is little direct effect on the Q4 print. Keep 0.70. The bigger effect is on the 2027 path.
+
+**Standing checks every cycle (new):** Fed funds target (FRED DFEDTARU); H.8 C&D (CLDACBW027SBOG).
+
+**Next cycle checks first:**
+- Census November starts and permits (~Dec 17; P-013, P-014).
+- H.8 Dec 18 (P-007, P-010).
+- JOLTS November (U-09).
+- Fed funds target.
