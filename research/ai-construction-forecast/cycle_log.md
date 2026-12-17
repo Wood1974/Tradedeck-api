@@ -345,3 +345,27 @@ New evidence file: evidence/2026-12-14_multifamily_2027.md. New predictions, all
 - H.8 Dec 18 (P-007, P-010).
 - JOLTS November (U-09).
 - Fed funds target.
+
+## Cycle 19 — 2026-12-17
+
+**Scored:** nothing due. **Standing checks:** the Fed funds target is still 4.25% upper bound. H.8 has not updated (Dec 2 is still the latest; next is Dec 18).
+
+**New data:** Census November figures for 5+ units (evidence/2026-12-17_census_nov_starts.md):
+- Starts 389k.
+- Permits **396k (−16% m/m)**, the lowest since May 2024.
+- Completions 361k.
+- P-013 is kept at 0.65 until December confirms (one month is noise).
+
+**Critique of P-014 (0.70, 2027 completions below 2026):**
+- 2026 completions averaged 400k Jan–Nov, but the last five months ran 306–362k.
+- 2027 would need to average about 400k to break the call. The 674k units under construction and Yardi's 2027 trough both say it won't.
+- The risk is Yardi's early-stage pipeline (+15.6% YoY) finishing late in 2027.
+- Raise slightly is tempting. Keep 0.70 until Q1 2027 completions are in.
+
+**No brief.**
+
+**Next cycle checks first:**
+- H.8 Dec 18 (P-007, P-010).
+- JOLTS November (U-09).
+- Census C30 November (~Jan 2).
+- Fed funds target.
