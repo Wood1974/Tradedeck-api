@@ -369,3 +369,24 @@ New evidence file: evidence/2026-12-14_multifamily_2027.md. New predictions, all
 - JOLTS November (U-09).
 - Census C30 November (~Jan 2).
 - Fed funds target.
+
+## Cycle 20 — 2026-12-18 (lean)
+
+**Scored:** nothing due (open=39). **Standing checks:**
+- Fed funds target: still 4.25%.
+- H.8: Friday's release was not yet on FRED at 21:24 UTC, so Dec 2 ($466.8B) is still the latest. Recheck next cycle.
+
+**Critique of P-012 (0.85, Utah extends the AI Policy Act beyond its 2027-07-01 repeal):**
+- Searched 2027 prefiled bills (LegiScan, GovHawk). No extension bill is visible yet.
+- The one AI-named 2027 item is SCR 3, on AI in public education. SB 13 turned out to be about workers' compensation (checked, not relevant).
+- Absence of a bill is normal in December: most bills are numbered in January, and the session opens in mid-January.
+- Keep 0.85. If no bill is filed by the session's third week (~early Feb), lower to 0.7.
+
+**No brief.**
+
+**Next cycle checks first:**
+- H.8 Dec 9 value (P-007, P-010).
+- JOLTS November (U-09).
+- Census C30 November (~Jan 2).
+- Fed funds target.
+- Utah 2027 bill list for a 13-72 extension (P-012).
