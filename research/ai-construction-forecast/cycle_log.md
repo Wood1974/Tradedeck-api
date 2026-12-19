@@ -390,3 +390,27 @@ New evidence file: evidence/2026-12-14_multifamily_2027.md. New predictions, all
 - Census C30 November (~Jan 2).
 - Fed funds target.
 - Utah 2027 bill list for a 13-72 extension (P-012).
+
+## Cycle 21 — 2026-12-19
+
+**Scored:** nothing due (open=39).
+
+**Standing checks:**
+- H.8 (Dec 18 release, read on federalreserve.gov because FRED returned an access error from here): C&D Dec 9 $466.2B; Dec 2 revised to $466.6B. P-010 margin now +0.52% (hold 0.85). P-007: +2.0% since Sep 30 (hold 0.82).
+- Fed funds: not re-read (FRED blocked). The next FOMC is in late January, so 4.25% stands by schedule, but this is not verified from a source this cycle.
+
+**Critique of P-015 (CPI rent stays within 2.0–3.2% at end-2027, 0.75):**
+- Nov CPI rent is +3.0%, but Apartment List asking rent is only +0.5%.
+- CPI rent lags new leases, so the gap points to deceleration through 2027.
+- Lowered to **0.65** (v2). The risk is now a fall below 2.0%, not a rise above 3.2%.
+- Source: evidence/2026-12-19_cpi_rent_gap.md. The BLS figure is second-hand; confirm next cycle.
+
+**No brief** (holds plus one 0.10 change).
+
+**Next cycle checks first:**
+- CPI rent Nov on BLS/FRED (confirm 3.0%).
+- H.8 Dec 16 (P-010).
+- JOLTS November (U-09).
+- Census C30 November (~Jan 2).
+- Fed funds target.
+- Utah 2027 bill list for a 13-72 extension (P-012).
