@@ -18,3 +18,10 @@ Source: Federal Reserve H.8, release of 2026-12-18, Table 2, line 16. Retrieved 
 
 ## Reading
 CPI rent tracks new-lease rents with a lag of roughly 9–12 months, because existing leases roll over gradually. A 2.5 pp gap between CPI rent (3.0%) and asking rents (0.5%) points to CPI rent decelerating through 2027. The P-015 band (2.0–3.2%) is now more likely to fail on the low side than the high side. Unverified: the BLS figure is taken second-hand; confirm on BLS or FRED CUSR0000SEHA next cycle.
+
+## Confirmation (cycle 22, 2026-12-20)
+- BLS CPI news release, Table 2 (Nov 2026, official statistics), read 2026-12-20 at bls.gov/news.release/cpi.t02.htm:
+  - Rent of primary residence: +3.0% YoY.
+  - Seasonally adjusted +0.2% m/m in Sep, Oct and Nov 2026 (≈2.4% annualized).
+  - Owners' equivalent rent: +3.5% YoY, +0.3% m/m.
+- The second-hand 3.0% is confirmed. The current run-rate (~2.4%) sits inside the P-015 band; the downside case relies on the asking-rent lag pulling it lower through 2027.

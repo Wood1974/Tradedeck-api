@@ -414,3 +414,27 @@ New evidence file: evidence/2026-12-14_multifamily_2027.md. New predictions, all
 - Census C30 November (~Jan 2).
 - Fed funds target.
 - Utah 2027 bill list for a 13-72 extension (P-012).
+
+## Cycle 22 — 2026-12-20 (lean, Sunday)
+
+**Scored:** nothing due (open=39). No new releases over the weekend.
+
+**Confirmed:**
+- BLS Table 2: Nov CPI rent +3.0% YoY, and +0.2% m/m SA for three straight months (~2.4% annualized). Added to evidence/2026-12-19_cpi_rent_gap.md.
+- P-015 holds at 0.65. The run-rate is inside the band; the asking-rent gap is the downside risk.
+
+**Critique of P-007 (0.82, Q4 C&D above Q3 on FDIC QBP):**
+- Main residual risk is a source mismatch. H.8 covers commercial banks only; QBP covers all FDIC-insured institutions, including savings institutions, and uses quarter-end call reports.
+- Savings-institution C&D is small, and H.8 tracked the QBP direction in Q3.
+- A quarter-end dip like the −0.6% seen before would still leave the balance +1.4% over Q3.
+- Keep 0.82.
+
+**No brief.**
+
+**Next cycle checks first:**
+- H.8 Dec 16 (Fri Dec 26 release may slip for the holiday; P-010).
+- JOLTS November (U-09).
+- Census C30 November (~Jan 2).
+- Fed funds target.
+- Utah 2027 bill list for a 13-72 extension (P-012).
+- Jan 1: monthly deep review.
