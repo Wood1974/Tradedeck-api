@@ -463,3 +463,28 @@ New evidence file: evidence/2026-12-14_multifamily_2027.md. New predictions, all
 - Fed funds target.
 - Utah 13-72 bill list.
 - Jan 1 deep review.
+
+## Cycle 24 — 2026-12-21 (lean)
+
+**Scored:** nothing due (open=39). No scheduled release today for anything on the check list:
+- H.8: next release Fri Dec 26 (may slip for the holiday).
+- Census C30 November: ~Jan 2.
+- JOLTS November: early January.
+
+**Critique of P-003 (0.88, 2026 construction spending below 2025):**
+- The arithmetic argues for more confidence, not less. Jan–Oct is −2.8% YoY (Census, Dec 1 2026), so Nov+Dec (about one-sixth of the year) would need roughly +14% YoY to close the gap. October alone was −1.1%.
+- The only real risk is revisions to earlier months in the Jan–Mar releases, which are usually well under 1 pp.
+- Raised to **0.94** (v2). The resolution source is unchanged.
+- This is reasoning on data already in evidence (evidence/2026-12-02*). No new data was collected.
+
+**No brief.**
+
+**Pending owner action:** this folder is moving to a private repository (owner's go, 2026-12-21, because `Tradedeck-api` is public). Until it moves, the loop keeps running here.
+
+**Next cycle checks first:**
+- H.8 Dec 16 (P-010; Dec 26 release).
+- Census C30 November (~Jan 2; P-003).
+- JOLTS November (U-09).
+- Fed funds target.
+- Utah 13-72 bill list (P-012).
+- Jan 1 deep review.
