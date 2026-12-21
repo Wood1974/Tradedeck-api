@@ -438,3 +438,28 @@ New evidence file: evidence/2026-12-14_multifamily_2027.md. New predictions, all
 - Fed funds target.
 - Utah 2027 bill list for a 13-72 extension (P-012).
 - Jan 1: monthly deep review.
+
+## Cycle 23 — 2026-12-21 (owner instruction: verifiable, not falsifiable)
+
+**Owner instruction:** predictions must be *verifiable*. Recorded in README step 4: each resolves against a named public record anyone can check, and vendor claims never settle one.
+
+**Audit of all 39 open predictions:**
+- 35 already resolve on government data, SEC filings or regulator publications at a fixed date. No change.
+- 4 needed tightening (new versions, old rows superseded):
+  - **P-202** (0.75 → 0.60): vendor case studies no longer count. Only a bank's own filing or press release, or a regulator record.
+  - **P-304** (0.40 → 0.35): "peer" defined. A price must be stated in an SEC filing or a party's own announcement.
+  - **P-307** (0.65 unchanged): resolves only that a vendor publicly offers the feature (archived page), not that it works.
+  - **P-403** (0.70 → 0.60): each city must be named in a city or federal record. Vendor customer lists don't count.
+- Probabilities fell where fewer events can now be proven, not because the forecast of what happens changed.
+
+**Not changed:**
+- Every prediction keeps its "wrong if" condition. Verifiable here means checkable both ways.
+- P-301 and P-305 already require a published study that states its comparison group.
+
+**Next cycle checks first:**
+- H.8 Dec 16.
+- JOLTS November.
+- Census C30 November.
+- Fed funds target.
+- Utah 13-72 bill list.
+- Jan 1 deep review.

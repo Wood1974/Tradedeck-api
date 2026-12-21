@@ -32,6 +32,12 @@ Nothing here is served by the API.
 3. **Update** the register and note what changed.
 4. **Predict**: claim, metric, horizon, probability, resolution source and
    date, evidence, "wrong if".
+   **Every prediction must be verifiable** (owner, Dec 2026): it resolves against a
+   named public record that anyone can check on its date (government data, an SEC
+   filing, a regulator or city record, or the party's own statement about itself).
+   Vendor claims about customers or results never settle a prediction; a vendor's
+   own documentation settles only that the vendor offers something. The "wrong if"
+   condition must be checkable against that same record.
 5. **Score**: resolve anything due; run `python3 score.py`.
 6. **Critique**: argue against the strongest prediction; look hardest for
    evidence against anything that flatters the AI-adoption story.
