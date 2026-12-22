@@ -488,3 +488,26 @@ New evidence file: evidence/2026-12-14_multifamily_2027.md. New predictions, all
 - Fed funds target.
 - Utah 13-72 bill list (P-012).
 - Jan 1 deep review.
+
+## Cycle 25 — 2026-12-22 (lean)
+
+**Scored:** nothing due (open=39, resolved=1, overdue=0). Nothing on the check list was released today.
+
+**P-012 check (0.85, Utah extends 13-72 past 2027-07-01):**
+- A web search (2026-12-22) found no 2027 general session bill yet.
+- It confirmed the current sunset is 2027-07-01 (Utah Code 63I-2-213, amended by 2025 SB 332).
+- le.utah.gov's 2027 bill list was not checked directly.
+- Absence of a numbered bill is expected this early: bills are usually numbered in January, and the session opens in late January.
+- Kept at 0.85. The resolution source is unchanged.
+
+**Tooling note:** Firecrawl's daily credit allowance ran out (resets 2026-12-23 ~13:20 UTC). I did not buy more credits, per the no-spend rule.
+
+**No brief.**
+
+**Next cycle checks first:**
+- H.8 Dec 16 (P-010; Dec 26 release).
+- Census C30 November (~Jan 2; P-003).
+- JOLTS November (U-09).
+- Fed funds target.
+- le.utah.gov 2027 bill list for 13-72 (P-012).
+- Jan 1 deep review.
