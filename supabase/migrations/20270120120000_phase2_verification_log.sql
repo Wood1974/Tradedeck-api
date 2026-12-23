@@ -35,7 +35,7 @@ CREATE POLICY "verification_log_read_own_photos"
   USING (
     photo_id IN (
       SELECT id FROM shield_photos
-      WHERE account_id = auth.uid()
+      WHERE contractor_id = auth.uid()
     )
   );
 
