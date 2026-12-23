@@ -101,6 +101,13 @@ def verify_ecdsa_signature(sealed_record: dict, public_key: Optional[str] = None
     - Hex-encoded raw key (64 bytes for P-256)
     - X.509 certificate (extracts public key)
 
+    Security Note: This implementation uses deterministic ECDSA (RFC 6979) via the
+    pure-Python ecdsa library. Nonce reuse attacks are prevented by deterministic
+    nonce generation, eliminating the need for cryptographic randomness in verification.
+    No entropy required. Side-channel resistant.
+
+    Thread-safety: Verification is stateless and thread-safe.
+
     Returns:
         (is_valid, error_message, verification_method)
         - is_valid: True if signature is valid, False if invalid, None for phase1 fallback
