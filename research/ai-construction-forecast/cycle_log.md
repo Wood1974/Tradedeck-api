@@ -511,3 +511,23 @@ New evidence file: evidence/2026-12-14_multifamily_2027.md. New predictions, all
 - Fed funds target.
 - le.utah.gov 2027 bill list for 13-72 (P-012).
 - Jan 1 deep review.
+
+## Cycle 26 — 2026-12-23 (lean)
+
+**Scored:** nothing due (open=39, resolved=1, overdue=0). Nothing on the check list was released today.
+
+**Critique of P-006 (0.72, Jan 2027 SLOOS shows net tightening of CLD standards):**
+- For: the Oct 2026 survey already showed tightening, and two rate hikes have happened since.
+- Against: the SLOOS question asks about the change since the last survey, not the level. After several quarters of tightening, the net share can drift to zero even while standards stay tight. Loan demand has weakened, so some banks may report no change rather than further tightening.
+- Kept at 0.72. This is reasoning only: no new data, and the SLOOS history was not re-checked this cycle.
+- Action for the Jan 1 deep review: pull the last 8 SLOOS CLD net percentages from the Fed's site to set a base rate.
+
+**No brief.**
+
+**Next cycle checks first:**
+- H.8 Dec 16 (P-010; Dec 26 release).
+- Census C30 November (~Jan 2; P-003).
+- JOLTS November (U-09).
+- Fed funds target.
+- le.utah.gov 2027 bill list (P-012).
+- Jan 1 deep review, including the SLOOS CLD base rate (P-006).
