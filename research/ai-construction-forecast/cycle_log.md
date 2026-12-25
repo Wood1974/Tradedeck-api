@@ -280,3 +280,291 @@ Evidence: `evidence/2026-12-10_dopl_list_terms.md`. Caveat added to the memo.
 - H.8 Dec 18 release (P-007, P-010).
 - JOLTS November (U-09).
 - Census C30 November (~Jan 2).
+
+## Cycle 16 — 2026-12-14
+
+**Branch:** PR #55 merged 2026-12-14 07:52Z. The branch was restarted from origin/main with a fast-forward and no force.
+
+**Scored:** nothing due (open=35, resolved=1, overdue=0).
+
+**Critique of P-010 (0.70, last December weekly H.8 C&D above $463.8B), never critiqued before:**
+- The threshold is fixed, so the margin is only +0.65% even though the trend is strong. That makes P-010 more fragile than P-007.
+- December history: the last four Decembers moved between −0.1% and +1.3% from early to late December. The worst recent quarter-end week was −0.6% (evidence/2026-12-14_h8_december_seasonality.md).
+- Raised to **v2 at 0.85**. The remaining risk is a rare year-end dip together with a downward revision.
+
+**No brief.**
+
+**Next cycle checks first:**
+- FOMC Dec 16 decision (P-002 context).
+- H.8 Dec 18 release (P-007, P-010; the Dec 9 value).
+- JOLTS November (U-09).
+- Census C30 November (~Jan 2).
+
+## Owner question — 2026-12-14: 2027 multifamily
+
+New evidence file: evidence/2026-12-14_multifamily_2027.md. New predictions, all scoreable on Census or BLS data in early 2028:
+- P-013 (0.60): 2027 starts in buildings of 5+ units come in below 2026.
+- P-014 (0.70): 2027 completions in buildings of 5+ units come in below 2026.
+- P-015 (0.75): CPI rent for Dec 2027 is between 2.0% and 3.2% year over year.
+- P-016 (0.75): the Census rental vacancy rate for Q4 2027 is at or above 7.0%.
+- Utah follow-up (free Census permits, evidence/2026-12-14_utah_permits_5plus.md): permits for 5+ unit buildings in the four Utah metros were −17% YTD (Provo −52%), against about +5% nationally. The owner declined buying a paid apartment report. No Utah prediction yet: permits alone are not enough, so wait for the Kem C. Gardner / CBRE free year-end reports.
+
+## Cycle 17 — 2026-12-15 (lean)
+
+**Scored:** nothing due (open=39, resolved=1, overdue=0). **New data:** none. HOUST5F still ends at Oct, H.8 at Dec 2, JOLTS at Oct.
+
+**Critique of P-016 (0.75, Census rental vacancy Q4 2027 ≥ 7.0%):**
+- Source: Census HVS via FRED RRVRUSQ156N, 2015–2026, read 2026-12-15. IND.
+- The series is noisy: the quarterly change has a standard deviation of 0.32 pp. So the 7.6% in Q3 2026 may be partly noise, and the underlying level is nearer 7.3–7.4%.
+- Five-quarter drops of 0.4 pp or more happened in 6 of 42 windows since 2015, about 14%, mostly in 2020–21.
+- With the 2027 supply trough on top, the risk of falling below 7.0% is roughly 20–25%. Keep 0.75. Revisit after the Q4 2026 HVS (early Feb 2027).
+
+**No brief.**
+
+**Next cycle checks first:**
+- FOMC Dec 16 decision (P-002 context).
+- Census November starts and permits (~Dec 17; P-013, P-014).
+- H.8 Dec 18 (P-007, P-010).
+- JOLTS November (U-09).
+
+## Cycle 18 — 2026-12-16
+
+**Scored:** nothing due.
+
+**Material finding:** the Fed hiked to 4.00% on Sep 17 and to 4.25% on Dec 10 (evidence/2026-12-16_fed_hikes.md, three sources). Neither hike had been recorded. Cycles 12–17 checked an "FOMC Dec 16" date that was wrong. The root-cause fix is in the standing checks below: the Fed policy rate is now checked every cycle.
+- P-006 v2 0.72.
+- P-013 v2 0.65.
+- Brief written: briefs/brief_2026-12-16.md.
+
+**Critique of P-002 (0.70, Q4 2026 C&D noncurrent ≥ 1.00%):** the hikes affect only two weeks of Q4, so there is little direct effect on the Q4 print. Keep 0.70. The bigger effect is on the 2027 path.
+
+**Standing checks every cycle (new):** Fed funds target (FRED DFEDTARU); H.8 C&D (CLDACBW027SBOG).
+
+**Next cycle checks first:**
+- Census November starts and permits (~Dec 17; P-013, P-014).
+- H.8 Dec 18 (P-007, P-010).
+- JOLTS November (U-09).
+- Fed funds target.
+
+## Cycle 19 — 2026-12-17
+
+**Scored:** nothing due. **Standing checks:** the Fed funds target is still 4.25% upper bound. H.8 has not updated (Dec 2 is still the latest; next is Dec 18).
+
+**New data:** Census November figures for 5+ units (evidence/2026-12-17_census_nov_starts.md):
+- Starts 389k.
+- Permits **396k (−16% m/m)**, the lowest since May 2024.
+- Completions 361k.
+- P-013 is kept at 0.65 until December confirms (one month is noise).
+
+**Critique of P-014 (0.70, 2027 completions below 2026):**
+- 2026 completions averaged 400k Jan–Nov, but the last five months ran 306–362k.
+- 2027 would need to average about 400k to break the call. The 674k units under construction and Yardi's 2027 trough both say it won't.
+- The risk is Yardi's early-stage pipeline (+15.6% YoY) finishing late in 2027.
+- Raise slightly is tempting. Keep 0.70 until Q1 2027 completions are in.
+
+**No brief.**
+
+**Next cycle checks first:**
+- H.8 Dec 18 (P-007, P-010).
+- JOLTS November (U-09).
+- Census C30 November (~Jan 2).
+- Fed funds target.
+
+## Cycle 20 — 2026-12-18 (lean)
+
+**Scored:** nothing due (open=39). **Standing checks:**
+- Fed funds target: still 4.25%.
+- H.8: Friday's release was not yet on FRED at 21:24 UTC, so Dec 2 ($466.8B) is still the latest. Recheck next cycle.
+
+**Critique of P-012 (0.85, Utah extends the AI Policy Act beyond its 2027-07-01 repeal):**
+- Searched 2027 prefiled bills (LegiScan, GovHawk). No extension bill is visible yet.
+- The one AI-named 2027 item is SCR 3, on AI in public education. SB 13 turned out to be about workers' compensation (checked, not relevant).
+- Absence of a bill is normal in December: most bills are numbered in January, and the session opens in mid-January.
+- Keep 0.85. If no bill is filed by the session's third week (~early Feb), lower to 0.7.
+
+**No brief.**
+
+**Next cycle checks first:**
+- H.8 Dec 9 value (P-007, P-010).
+- JOLTS November (U-09).
+- Census C30 November (~Jan 2).
+- Fed funds target.
+- Utah 2027 bill list for a 13-72 extension (P-012).
+
+## Cycle 21 — 2026-12-19
+
+**Scored:** nothing due (open=39).
+
+**Standing checks:**
+- H.8 (Dec 18 release, read on federalreserve.gov because FRED returned an access error from here): C&D Dec 9 $466.2B; Dec 2 revised to $466.6B. P-010 margin now +0.52% (hold 0.85). P-007: +2.0% since Sep 30 (hold 0.82).
+- Fed funds: not re-read (FRED blocked). The next FOMC is in late January, so 4.25% stands by schedule, but this is not verified from a source this cycle.
+
+**Critique of P-015 (CPI rent stays within 2.0–3.2% at end-2027, 0.75):**
+- Nov CPI rent is +3.0%, but Apartment List asking rent is only +0.5%.
+- CPI rent lags new leases, so the gap points to deceleration through 2027.
+- Lowered to **0.65** (v2). The risk is now a fall below 2.0%, not a rise above 3.2%.
+- Source: evidence/2026-12-19_cpi_rent_gap.md. The BLS figure is second-hand; confirm next cycle.
+
+**No brief** (holds plus one 0.10 change).
+
+**Next cycle checks first:**
+- CPI rent Nov on BLS/FRED (confirm 3.0%).
+- H.8 Dec 16 (P-010).
+- JOLTS November (U-09).
+- Census C30 November (~Jan 2).
+- Fed funds target.
+- Utah 2027 bill list for a 13-72 extension (P-012).
+
+## Cycle 22 — 2026-12-20 (lean, Sunday)
+
+**Scored:** nothing due (open=39). No new releases over the weekend.
+
+**Confirmed:**
+- BLS Table 2: Nov CPI rent +3.0% YoY, and +0.2% m/m SA for three straight months (~2.4% annualized). Added to evidence/2026-12-19_cpi_rent_gap.md.
+- P-015 holds at 0.65. The run-rate is inside the band; the asking-rent gap is the downside risk.
+
+**Critique of P-007 (0.82, Q4 C&D above Q3 on FDIC QBP):**
+- Main residual risk is a source mismatch. H.8 covers commercial banks only; QBP covers all FDIC-insured institutions, including savings institutions, and uses quarter-end call reports.
+- Savings-institution C&D is small, and H.8 tracked the QBP direction in Q3.
+- A quarter-end dip like the −0.6% seen before would still leave the balance +1.4% over Q3.
+- Keep 0.82.
+
+**No brief.**
+
+**Next cycle checks first:**
+- H.8 Dec 16 (Fri Dec 26 release may slip for the holiday; P-010).
+- JOLTS November (U-09).
+- Census C30 November (~Jan 2).
+- Fed funds target.
+- Utah 2027 bill list for a 13-72 extension (P-012).
+- Jan 1: monthly deep review.
+
+## Cycle 23 — 2026-12-21 (owner instruction: verifiable, not falsifiable)
+
+**Owner instruction:** predictions must be *verifiable*. Recorded in README step 4: each resolves against a named public record anyone can check, and vendor claims never settle one.
+
+**Audit of all 39 open predictions:**
+- 35 already resolve on government data, SEC filings or regulator publications at a fixed date. No change.
+- 4 needed tightening (new versions, old rows superseded):
+  - **P-202** (0.75 → 0.60): vendor case studies no longer count. Only a bank's own filing or press release, or a regulator record.
+  - **P-304** (0.40 → 0.35): "peer" defined. A price must be stated in an SEC filing or a party's own announcement.
+  - **P-307** (0.65 unchanged): resolves only that a vendor publicly offers the feature (archived page), not that it works.
+  - **P-403** (0.70 → 0.60): each city must be named in a city or federal record. Vendor customer lists don't count.
+- Probabilities fell where fewer events can now be proven, not because the forecast of what happens changed.
+
+**Not changed:**
+- Every prediction keeps its "wrong if" condition. Verifiable here means checkable both ways.
+- P-301 and P-305 already require a published study that states its comparison group.
+
+**Next cycle checks first:**
+- H.8 Dec 16.
+- JOLTS November.
+- Census C30 November.
+- Fed funds target.
+- Utah 13-72 bill list.
+- Jan 1 deep review.
+
+## Cycle 24 — 2026-12-21 (lean)
+
+**Scored:** nothing due (open=39). No scheduled release today for anything on the check list:
+- H.8: next release Fri Dec 26 (may slip for the holiday).
+- Census C30 November: ~Jan 2.
+- JOLTS November: early January.
+
+**Critique of P-003 (0.88, 2026 construction spending below 2025):**
+- The arithmetic argues for more confidence, not less. Jan–Oct is −2.8% YoY (Census, Dec 1 2026), so Nov+Dec (about one-sixth of the year) would need roughly +14% YoY to close the gap. October alone was −1.1%.
+- The only real risk is revisions to earlier months in the Jan–Mar releases, which are usually well under 1 pp.
+- Raised to **0.94** (v2). The resolution source is unchanged.
+- This is reasoning on data already in evidence (evidence/2026-12-02*). No new data was collected.
+
+**No brief.**
+
+**Pending owner action:** this folder is moving to a private repository (owner's go, 2026-12-21, because `Tradedeck-api` is public). Until it moves, the loop keeps running here.
+
+**Next cycle checks first:**
+- H.8 Dec 16 (P-010; Dec 26 release).
+- Census C30 November (~Jan 2; P-003).
+- JOLTS November (U-09).
+- Fed funds target.
+- Utah 13-72 bill list (P-012).
+- Jan 1 deep review.
+
+## Cycle 25 — 2026-12-22 (lean)
+
+**Scored:** nothing due (open=39, resolved=1, overdue=0). Nothing on the check list was released today.
+
+**P-012 check (0.85, Utah extends 13-72 past 2027-07-01):**
+- A web search (2026-12-22) found no 2027 general session bill yet.
+- It confirmed the current sunset is 2027-07-01 (Utah Code 63I-2-213, amended by 2025 SB 332).
+- le.utah.gov's 2027 bill list was not checked directly.
+- Absence of a numbered bill is expected this early: bills are usually numbered in January, and the session opens in late January.
+- Kept at 0.85. The resolution source is unchanged.
+
+**Tooling note:** Firecrawl's daily credit allowance ran out (resets 2026-12-23 ~13:20 UTC). I did not buy more credits, per the no-spend rule.
+
+**No brief.**
+
+**Next cycle checks first:**
+- H.8 Dec 16 (P-010; Dec 26 release).
+- Census C30 November (~Jan 2; P-003).
+- JOLTS November (U-09).
+- Fed funds target.
+- le.utah.gov 2027 bill list for 13-72 (P-012).
+- Jan 1 deep review.
+
+## Cycle 26 — 2026-12-23 (lean)
+
+**Scored:** nothing due (open=39, resolved=1, overdue=0). Nothing on the check list was released today.
+
+**Critique of P-006 (0.72, Jan 2027 SLOOS shows net tightening of CLD standards):**
+- For: the Oct 2026 survey already showed tightening, and two rate hikes have happened since.
+- Against: the SLOOS question asks about the change since the last survey, not the level. After several quarters of tightening, the net share can drift to zero even while standards stay tight. Loan demand has weakened, so some banks may report no change rather than further tightening.
+- Kept at 0.72. This is reasoning only: no new data, and the SLOOS history was not re-checked this cycle.
+- Action for the Jan 1 deep review: pull the last 8 SLOOS CLD net percentages from the Fed's site to set a base rate.
+
+**No brief.**
+
+**Next cycle checks first:**
+- H.8 Dec 16 (P-010; Dec 26 release).
+- Census C30 November (~Jan 2; P-003).
+- JOLTS November (U-09).
+- Fed funds target.
+- le.utah.gov 2027 bill list (P-012).
+- Jan 1 deep review, including the SLOOS CLD base rate (P-006).
+
+## Cycle 27 — 2026-12-24 (lean)
+
+**Scored:** nothing due (open=39, resolved=1, overdue=0).
+
+**Checks:**
+- H.8 current release is still dated Dec 18, 2026 (federalreserve.gov, read 2026-12-24), so there is no new C&D data for P-010.
+- Nothing else on the list was released; it is the holiday week.
+- No critique this cycle: no new data, and the last three cycles already critiqued P-003, P-012 and P-006.
+
+**No brief.**
+
+**Next cycle checks first:**
+- H.8 Dec 16 week (P-010; release expected Dec 26, may slip).
+- Census C30 November (~Jan 2; P-003).
+- JOLTS November (U-09).
+- Fed funds target.
+- le.utah.gov 2027 bill list (P-012).
+- Jan 1 deep review, including the SLOOS CLD base rate (P-006).
+
+## Cycle 28 — 2026-12-25 (lean, federal holiday)
+
+**Scored:** nothing due (open=39, resolved=1, overdue=0).
+
+**Checks:**
+- H.8 current release is still dated Dec 18, 2026 (federalreserve.gov, read 2026-12-25).
+- No releases today (Christmas). No critique, since there was no new data.
+
+**No brief.**
+
+**Next cycle checks first:**
+- H.8 Dec 16 week (P-010; release Dec 26 or later).
+- Census C30 November (~Jan 2; P-003).
+- JOLTS November (U-09).
+- Fed funds target.
+- le.utah.gov 2027 bill list (P-012).
+- Jan 1 deep review, including the SLOOS CLD base rate (P-006).
