@@ -550,3 +550,21 @@ New evidence file: evidence/2026-12-14_multifamily_2027.md. New predictions, all
 - Fed funds target.
 - le.utah.gov 2027 bill list (P-012).
 - Jan 1 deep review, including the SLOOS CLD base rate (P-006).
+
+## Cycle 28 — 2026-12-25 (lean, federal holiday)
+
+**Scored:** nothing due (open=39, resolved=1, overdue=0).
+
+**Checks:**
+- H.8 current release is still dated Dec 18, 2026 (federalreserve.gov, read 2026-12-25).
+- No releases today (Christmas). No critique, since there was no new data.
+
+**No brief.**
+
+**Next cycle checks first:**
+- H.8 Dec 16 week (P-010; release Dec 26 or later).
+- Census C30 November (~Jan 2; P-003).
+- JOLTS November (U-09).
+- Fed funds target.
+- le.utah.gov 2027 bill list (P-012).
+- Jan 1 deep review, including the SLOOS CLD base rate (P-006).
